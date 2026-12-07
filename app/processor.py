@@ -16,6 +16,8 @@ MONTH_NAMES_FR = {
     "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "nars": 3, "avril": 4,
     "mai": 5, "juin": 6, "juillet": 7, "août": 8, "aout": 8,
     "septembre": 9, "octobre": 10, "otobre": 10, "novembre": 11, "décembre": 12, "decembre": 12,
+    # Mangled accents seen in filenames ("é" dropped to a space, or mixed FR/EN spelling)
+    "d cembre": 12, "f vrier": 2, "ao t": 8, "décember": 12,
 }
 MONTH_NAMES.update(MONTH_NAMES_FR)
 

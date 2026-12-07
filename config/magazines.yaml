@@ -80,11 +80,21 @@ magazines:
     pattern: "^What_on_Earth_.*\\.[Pp]df$"
     delete: true
   - name: "Windows & Internet Pratique"
-    pattern: "^Windows & Internet Pratique.*\\.[Pp]df$"
+    patterns:
+      - pattern: "^Windows & Internet Pratique.*\\.[Pp]df$"
+      # Matches: MAGAZINE Windows & Internet Pratique 🇫🇷 Décembre 2026 - Janvier 2027.pdf
+      - pattern: "^MAGAZINE Windows & Internet Pratique.*\\.pdf$"
     delete: true
   - name: "Wired USA"
-    pattern: "^Wired USA - .+, ([A-Za-z]+)-[A-Za-z]+ (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Wired USA - .+, ([A-Za-z]+)-[A-Za-z]+ (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: Wired USA - 01.02 2027.pdf
+      - pattern: "^Wired USA - (\\d{2})\\.\\d{2} (\\d{4})\\.pdf$"
+        date_groups: [month, year]
+      # Matches: Wired USA - January- February 2027_freemagazinespdf.com.pdf
+      - pattern: "^Wired USA - ([A-Za-z]+)- ?[A-Za-z]+ (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "Voice & Data"
     pattern: "^Voice & Data.*\\.[Pp]df$"
@@ -93,8 +103,12 @@ magazines:
     pattern: "^Warships International Fleet Review - ([A-Za-z]+) (\\d{4})_\\d+_\\d+\\.[Pp]df$"
     date_groups: [month_name, year]
   - name: "What Hi-Fi France"
-    pattern: "^What Hi-Fi France - ([A-Za-z]+) (\\d{4}) 🇫🇷 \\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^What Hi-Fi France - ([A-Za-z]+) (\\d{4}) 🇫🇷 \\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: MAGAZINE What Hi-Fi France - Décembre 2026 - Janvier 2027.pdf
+      - pattern: "^MAGAZINE What Hi-Fi France(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "History Ireland"
     pattern: "^Maura's_channel_History_Ireland_.*_(\\d{2})(\\d{2})(\\d{2})_\\d+\\.[Pp]df$"
@@ -312,11 +326,17 @@ magazines:
     date_groups: [month_range, year]
 
   - name: "Le JDNews"
-    pattern: "^Le JDNews.*\\.[Pp]df$"
+    patterns:
+      - pattern: "^Le JDNews.*\\.[Pp]df$"
+      # Matches: MAGAZINE Le JDNews 🇫🇷 02 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Le JD_?NEWS.*\\.pdf$"
     delete: true
 
   - name: "Le Pélerin"
-    pattern: "^Le Pélerin.*\\.[Pp]df$"
+    patterns:
+      - pattern: "^Le Pélerin.*\\.[Pp]df$"
+      # Matches: MAGAZINE Le Pèlerin – 27 Novembre.pdf
+      - pattern: "^MAGAZINE Le P[èée]lerin.*\\.pdf$"
     delete: true
 
   - name: "Food & Wine USA (Restaurant Issue)"
@@ -553,6 +573,11 @@ magazines:
     pattern: "^4L Magazine N\\d+ [•·] .+\\.[Pp]df$"
     delete: true
 
+  - name: "5 Majeur French Edition"
+    # Matches: 5 Majeur French Edition - Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?5 Majeur.*\\.pdf$"
+    delete: true
+
   - name: "60 Millions de Consommateurs"
     # Matches: 60 millions de consommateurs N620 • Janvier 2026.Pdf
     #          60 millions de consommateurs N627  Septembre 2026 🇫🇷  .pdf (double space, flag emoji)
@@ -563,6 +588,9 @@ magazines:
         date_groups: [month_name, year]
       - # Matches: MAGAZINE 60 Millions de Consommateurs - Septembre 2026.pdf
         pattern: "^MAGAZINE \\d+ Millions de Consommateurs - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: 60 Millions de Consommateurs - Décembre 2026.pdf
+      - pattern: "^60 Millions de Consommateurs(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
@@ -674,6 +702,9 @@ magazines:
         date_groups: [month_name]
       - pattern: "^MAGAZINE Air & Cosmos (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Air Cosmos 🇫🇷 13 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Air (?:et |& )?Cosmos(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Air Force Times"
     # Matches: Air Force Times – Vol. 87, Issue 2, March 2026.pdf
@@ -741,6 +772,12 @@ magazines:
         date_groups: [year_short, month, day]
         template: "{original}"
 
+  - name: "All About History History of Russia - 3rd Edition"
+    # Matches: All About History - History of Russia, 3rd Edition 2026_freemagazinespdf.com.pdf
+    pattern: "^All About History - History of Russia, 3rd Edition (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+    date_groups: [year]
+    template: "{name} - {year}.pdf"
+
   - name: "Allrecipes - Fall"
     # Matches: Allrecipes_-_Fall_2026.pdf
     pattern: "^Allrecipes_\\-_Fall_2026\\.[Pp]df$"
@@ -766,6 +803,9 @@ magazines:
         date_groups: [year, month]
       - pattern: "^Alternatives [ÉE]conomiques [–-] ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_range, year]
+      # Matches: Alternatives Économiques - Décembre 2026.pdf
+      - pattern: "^Alternatives [ÉE]conomiques(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
 
   - name: "Alternatives Economiques Hors-Serie"
@@ -799,6 +839,11 @@ magazines:
     pattern: "^Ancient Origins Magazine [–-] Issue \\d+, ([A-Za-z\u00C0-\u00FF]+) ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_name, month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Annapolis Home"
+    # Matches: Annapolis Home - Vol. 17 No. 06, November-December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Annapolis Home - .*\\.pdf$"
+    delete: true
 
   - name: "Annonces Automobile"
     # Matches: Annonces Automobile N382 • 2025.Pdf
@@ -879,6 +924,11 @@ magazines:
     pattern: "^KUWAIT - Arab Times.*\\.pdf$"
     delete: true
 
+  - name: "Architectural Digest USA"
+    # Matches: Architectural Digest USA - December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Architectural Digest USA - .*\\.pdf$"
+    delete: true
+
   - name: "Art & Décoration"
     # Matches: Art & Décoration - Janvier-Février 2026.pdf
     #          Art et Décoration - Janvier-Février 2026.pdf
@@ -891,7 +941,16 @@ magazines:
       - pattern: "^Art_Décoration_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: Art & Décoration - Décembre 2026.pdf
+      - pattern: "^Art & D[ée]coration(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+        template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
     template: "{name} {year}{month} - {month_range} {year}.pdf"
+
+  - name: "Art Press"
+    # Matches: Art Press - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Art ?Press - .*\\.pdf$"
+    delete: true
 
   - name: "Asian Age Delhi"
     # Matches: Asian Age Delhi 16-03.pdf
@@ -965,11 +1024,25 @@ magazines:
       # Matches: JOURNAL Aujourd'hui en France 🇫🇷 Lundi 09 Novembre.pdf
       - pattern: "^JOURNAL Aujourd'hui en France 🇫🇷 [A-Za-zÀ-ÿ]+ (\\d{1,2}) ([A-Za-zÀ-ÿ]+)\\.[Pp]df$"
         date_groups: [day, month_name]
+      # Matches: JOURNAL Aujourd hui en France 🇫🇷 28 Novembre 2026.pdf
+      - pattern: "^JOURNAL Aujourd[' ]hui(?: en France| Dimanche)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL Aujourd'hui 🇫🇷 1er Décembre.pdf
+      - pattern: "^JOURNAL Aujourd[' ]hui(?: en France| Dimanche)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+)\\.pdf$"
+        date_groups: [day, month_name]
+      # Matches: JOURNAL Aujourd'hui Dimanche 🇫🇷 22112026.pdf
+      - pattern: "^JOURNAL Aujourd[' ]hui(?: en France| Dimanche)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "Australian Financial Review"
     # Matches: Australian Financial Review - 9 March 2026.pdf
     pattern: "^Australian Financial Review - (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [day, month_name, year]
+
+  - name: "Australian Home Beautiful"
+    # Matches: Australian Home Beautiful - Christmas 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Australian Home Beautiful.*\\.pdf$"
+    delete: true
 
   - name: "Australian Mountain Bike"
     # Matches: Australian Mountain Bike – Issue 216, Autumn 2026.pdf
@@ -1005,7 +1078,10 @@ magazines:
 
   - name: "Auto Moto France"
     # Matches: Auto Moto France - Novembre 2026.pdf
-    pattern: "^Auto Moto France - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^Auto Moto France - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: MAGAZINE Auto Moto France 🇫🇷 Décembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Auto Moto France.*\\.pdf$"
     delete: true
 
   - name: "Auto Motor und Sport"
@@ -1081,6 +1157,12 @@ magazines:
     pattern: "^BBC Easy Cook UK \\d{2}\\.\\d{4}_freemagazines\\.top\\.[Pp]df$"
     delete: true
 
+  - name: "BBC Good Food UK"
+    # Matches: BBC Good Food UK - 12.2026.pdf
+    #          BBC Good Food UK - December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?BBC Good Food.*\\.pdf$"
+    delete: true
+
   - name: "BBC Sky at Night"
     # Matches: BBC Sky at Night – Issue 251, April 2026.pdf
     pattern: "^BBC Sky at Night [–-] Issue \\d+, .+\\.[Pp]df$"
@@ -1099,6 +1181,9 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Beaux_Arts_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
+      # Matches: Beaux Arts - Décembre 2026.pdf
+      - pattern: "^Beaux Arts(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "Beijing Review"
     # Matches: Beijing Review – Vol.69 No.10, 5 March 2026.pdf
@@ -1111,10 +1196,19 @@ magazines:
     date_groups: [year]
     template: "{name} - {year}.pdf"
 
+  - name: "Better Homes and Gardens Australia"
+    # Matches: Better Homes and Gardens Australia - Christmas 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Better Homes (?:and|&) Gardens Australia.*\\.pdf$"
+    delete: true
+
   - name: "Biba"
     # Matches: Biba N540 • Octobre 2025.Pdf
-    pattern: "^Biba N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Biba N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: MAGAZINE Biba 🇫🇷 Décembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Biba(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Bien-Dire"
@@ -1135,6 +1229,11 @@ magazines:
   - name: "Bloomberg Businessweek US"
     # Matches: Bloomberg Businessweek US April 2026.pdf
     pattern: "^Bloomberg Businessweek US .+\\.[Pp]df$"
+    delete: true
+
+  - name: "Booklist"
+    # Matches: Booklist - Vol. 123, No. 4, December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Booklist - .*\\.pdf$"
     delete: true
 
   - name: "Boston Globe"
@@ -1193,6 +1292,9 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^[CÇ]a [Mm]'[Ii]nt[eé]resse - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: MAGAZINE Ça m'intéresse 🇫🇷 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Ça m'int[ée]resse(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Ça m'intéresse Histoire"
@@ -1224,6 +1326,11 @@ magazines:
     date_groups: [season, year]
     template: "{name} {year}{month} - {month_name} {year}.pdf"
 
+  - name: "Cahiers du Cinéma"
+    # Matches: MAGAZINE Cahiers du Cinéma 🇫🇷 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Cahiers du Cin[ée]ma.*\\.pdf$"
+    delete: true
+
   - name: "Canadian Cycling Magazine"
     # Matches: Canadian_Cycling_Magazine_–_Vol_17_Issue_2,_Buyer's_Guide_2026.pdf
     pattern: "^Canadian_Cycling_Magazine_.+\\.pdf$"
@@ -1234,12 +1341,6 @@ magazines:
     pattern: "^Canadian Running [–-] .+\\.pdf$"
     delete: true
 
-  - name: "Canard Enchaine"
-    patterns:
-      - pattern: "^canard\\d+\\.pdf$"
-      - pattern: "^Canard\\d+_\\d+_\\d+\\.[Pp]df$"
-    delete: true
-
   - name: "Canard PC"
     # Matches: Canard PC N474 • Janvier 2026.pdf, Canard PC N479 • 1er Juin 2026.pdf
     #          MAGAZINE Canard PC - Juillet 2026.pdf (no issue number)
@@ -1248,6 +1349,10 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^MAGAZINE Canard PC - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: Canard_PC_2026_11.pdf
+      - pattern: "^Canard_PC_(\\d{4})_(\\d{2})\\.pdf$"
+        date_groups: [year, month]
+        template: "{name} - {year}{month}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Canard PC Hardware Hors-Serie"
@@ -1282,7 +1387,10 @@ magazines:
 
   - name: "Capital France"
     # Matches: Capital France - Septembre 2026.pdf
-    pattern: "^Capital France - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+    patterns:
+      - pattern: "^Capital France - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+      # Matches: MAGAZINE Capital France 🇫🇷 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Capital France.*\\.pdf$"
     delete: true
 
   - name: "Capital Hors-Serie"
@@ -1302,6 +1410,11 @@ magazines:
     pattern: "^Car_UK_\\-_.+\\.[Pp]df$"
     delete: true
 
+  - name: "CB News"
+    # Matches: CB News - Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?CB News - .*\\.pdf$"
+    delete: true
+
   - name: "Centre Presse Le journal de l Aveyron"
     # Matches: Centre Presse Le journal de l Aveyron.Pdf
     pattern: "^Centre Presse Le journal de l Aveyron\\.[Pp]df$"
@@ -1309,8 +1422,12 @@ magazines:
 
   - name: "Cerveau & Psycho"
     # Matches: Cerveau & Psycho N186 • Avril 2026.pdf
-    pattern: "^Cerveau & Psycho N\\d+ [•·] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Cerveau & Psycho N\\d+ [•·] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: MAGAZINE Cerveau & Psycho Novembre 2026 n°192.pdf
+      - pattern: "^MAGAZINE Cerveau & Psycho(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Challenges"
@@ -1341,6 +1458,9 @@ magazines:
         date_groups: [year, month, day]
       # Matches: MAGAZINE Challenges 🇫🇷 5 Novembre 2026.pdf
       - pattern: "^MAGAZINE Challenges 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Challenges 🇫🇷 3 Décembre 2026. Le Business de la nostalgie.pdf
+      - pattern: "^MAGAZINE Challenges(?: 🇫🇷)? (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})(?:\\..*)?\\.pdf$"
         date_groups: [day, month_name, year]
 
   - name: "Charlie Hebdo"
@@ -1470,6 +1590,10 @@ magazines:
       - pattern: "^MAGAZINE Ciel Espace 🇫🇷 ([A-Za-zÀ-ÿ]+) (\\d{4}) [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
         date_groups: [month_name, year]
         template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+      # Matches: MAGAZINE Ciel & Espace 🇫🇷 Déc 2026 Janv 2027.pdf
+      - pattern: "^MAGAZINE Ciel (?:& |et )?Espace(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+        template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
   - name: "Ciel & Espace Hors-Serie"
@@ -1477,8 +1601,19 @@ magazines:
     pattern: "^Ciel & Espace Hors-Serie N\\d+ [•·] ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
     date_groups: [season, year]
 
+  - name: "Classic Bike UK"
+    # Matches: Classic Bike UK - Issue 563, December 2026_freemagazinespdf.com.pdf
+    pattern: "^Classic Bike UK - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}-{month}.pdf"
+
   - name: "Closer France"
     pattern: "^(?:MAGAZINE )?Closer France.*\\.[Pp]df$"
+    delete: true
+
+  - name: "Coastal Style"
+    # Matches: Coastal Style - September-October 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Coastal Style - .*\\.pdf$"
     delete: true
 
   - name: "Coding User Magazine"
@@ -1498,6 +1633,11 @@ magazines:
     pattern: "^Combat Aircraft [–-] (\\d{4})-(\\d{2})\\.[Pp]df$"
     date_groups: [year, month]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Compétence Photo"
+    # Matches: JOURNAL Compétence Photo 🇫🇷 Octobre-Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Comp[ée]tence Photo.*\\.pdf$"
+    delete: true
 
   - name: "Computer Bild"
     # Matches: Computer Bild 2025.10.02.pdf
@@ -1548,6 +1688,16 @@ magazines:
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
+  - name: "Construction & Bâtiment"
+    # Matches: Construction & Bâtiment - Octobre-Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Construction & B[âa]timent.*\\.pdf$"
+    delete: true
+
+  - name: "Cook's Illustrated"
+    # Matches: Cook's Illustrated - Issue 204, January February 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Cook's Illustrated.*\\.pdf$"
+    delete: true
+
   - name: "Cooking Light"
     # Matches: Cooking_Light_–_Vol_39,_Iss_1_High_Protein_Racipes,_Spring_2026.pdf
     pattern: "^Cooking_Light_[–-]_Vol_\\d+,_Iss_\\d+_[^,]+,_([A-Za-z]+)_(\\d{4})\\.[Pp]df$"
@@ -1570,6 +1720,17 @@ magazines:
     pattern: "^Cosmopolitan USA - ([A-Za-z]+) (\\d{4}) v\\.[Pp]df$"
     date_groups: [season, year]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Cottages & Bungalows"
+    # Matches: Cottages & Bungalows - Vol 21 Issue 01, February-March 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Cottages & Bungalows.*\\.pdf$"
+    delete: true
+
+  - name: "Courants d'Air"
+    # Matches: Courants d'Air N°16 - Automne-Hiver 2026.pdf
+    #          MAGAZINE Courants d Air N 16 🇫🇷 Automne-Hiver 2026. Voyage.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Courants d.Air.*\\.pdf$"
+    delete: true
 
   - name: "Courrier International"
     # Matches:
@@ -1601,10 +1762,21 @@ magazines:
       # Matches: JOURNAL Courrier International 🇫🇷 5 Novembre 2026.pdf
       - pattern: "^JOURNAL Courrier International 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Courrier International 🇫🇷 26 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Courrier International(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Courrier International 🇫🇷 19-25 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Courrier International(?: 🇫🇷)? (\\d{1,2})-\\d{1,2} ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Courrier Picard"
     # Matches: Courrier Picard****.pdf (catch-all for any edition)
     pattern: "^Courrier Picard.*\\.pdf$"
+    delete: true
+
+  - name: "Couture et Patrons"
+    # Matches: Couture et Patrons - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Couture et Patrons.*\\.pdf$"
     delete: true
 
   - name: "Cruise & Travel"
@@ -1639,6 +1811,9 @@ magazines:
         date_groups: [year, month]
       - pattern: "^Cuisine Actuelle - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: MAGAZINE Cuisine Actuelle 🇫🇷 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Cuisine Actuelle(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Cuisine et Vins de France"
@@ -1665,6 +1840,12 @@ magazines:
         date_groups: [year, month]
     template: "{name} - {date}.pdf"
 
+  - name: "Cycling Plus UK"
+    # Matches: Cycling Plus UK - Issue 452, December 2026_freemagazinespdf.com.pdf
+    pattern: "^Cycling Plus UK - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}-{month}.pdf"
+
   - name: "Cycling Weekly"
     # Matches: Cycling Weekly 2026.01.08.pdf, Cycling Weekly 4 June.pdf
     #          Cycling Weekly - August 6, 2026.pdf
@@ -1676,6 +1857,12 @@ magazines:
       - pattern: "^Cycling Weekly \\- ([A-Za-z]+) (\\d{1,2}), (\\d{4})(?:_.*)?\\.[Pp]df$"
         date_groups: [month_name, day, year]
         template: "{name} - {year}{month}{day}.pdf"
+
+  - name: "Cyclist France"
+    # Matches: Cyclist France - Novembre-Décembre 2026.pdf
+    pattern: "^Cyclist France(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ([A-Za-zÀ-ÿ]+)-[A-Za-zÀ-ÿ]+ (\\d{4})\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Cyclo Coach"
     # Matches: Cyclo Coach N95 • Fevrier-Mars 2026.Pdf
@@ -1724,7 +1911,10 @@ magazines:
     date_groups: [day, month_name, year]
 
   - name: "Délices de Femmes d'Aujourd'hui"
-    pattern: "^Délices de Femmes d'Aujourd'hui N°\\d+ - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^Délices de Femmes d'Aujourd'hui N°\\d+ - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: MAGAZINE Femmes d'Aujourd'hui Délices 🇫🇷 Décembre 2026. Cuisine.pdf
+      - pattern: "^MAGAZINE Femmes d'Aujourd'hui D[ée]lices.*\\.pdf$"
     delete: true
 
   - name: "Der Spiegel"
@@ -1740,6 +1930,9 @@ magazines:
       # Matches: MAGAZINE Der Spiegel 2 Oktober 2026.pdf
       - pattern: "^MAGAZINE Der Spiegel (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: Der Spiegel - 13.11.2026_de.downmagaz.net.pdf
+      - pattern: "^Der Spiegel - (\\d{2})\\.(\\d{2})\\.(\\d{4})(?:_de\\.downmagaz\\.net)?\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "Derby"
     # Matches: Derby.pdf
@@ -1769,6 +1962,16 @@ magazines:
     pattern: "^Destination Portugal Hors-Serie.*\\.[Pp]df$"
     delete: true
 
+  - name: "Destination USA"
+    # Matches: MAGAZINE Destination USA 🇫🇷 Décembre 2026 F vrier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Destination USA(?! Hors).*\\.pdf$"
+    delete: true
+
+  - name: "Détours en France"
+    # Matches: Détours en France - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?D[ée]tours en France.*\\.pdf$"
+    delete: true
+
   - name: "Deutsche Welle"
     # Matches: Deutsche Welle (English edition) - 13 March 2026.pdf
     pattern: "^Deutsche Welle \\(English edition\\) - (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
@@ -1782,6 +1985,9 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^Deutsche Welle Ed francaise [•·] [A-Za-zÀ-ÿ]+ (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL Deutsche Welle 🇫🇷 24 11 26.pdf
+      - pattern: "^JOURNAL Deutsche Welle(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-](\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
 
   - name: "Develop 3D"
     # Matches: Develop 3D - 202602 – February-March 2026.pdf
@@ -1799,6 +2005,14 @@ magazines:
 
   - name: "DH Namur-Luxembourg"
     pattern: "^DH - Namur - Luxembourg - \\d{2}-\\d{2}-\\d{4}\\.pdf$"
+    delete: true
+
+  - name: "Diapason"
+    # Matches: Diapason - Décembre 2026.pdf
+    #          Diapason Hors-Série - Novembre 2026.pdf
+    #          MAGAZINE Diapason Hors-Série - Novembre 2026.pdf
+    #          MAGAZINE Diapason 🇫🇷 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Diapason.*\\.pdf$"
     delete: true
 
   - name: "Die Welt"
@@ -1820,11 +2034,26 @@ magazines:
     date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
+  - name: "Direction Espagne"
+    # Matches: MAGAZINE Direction Espagne 🇫🇷 Novembre_2026 Janvier_2027. Les villages blancs de Cadix.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Direction Espagne(?! Hors).*\\.pdf$"
+    delete: true
+
   - name: "Direction Espagne Hors-Série"
     # Matches: Direction Espagne Hors-Série - Juillet-Septembre 2026.pdf
-    pattern: "^Direction Espagne Hors-Série - ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_range, year]
+    patterns:
+      - pattern: "^Direction Espagne Hors-Série - ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_range, year]
+      # Matches: MAGAZINE Direction Espagne Hors-Série 🇫🇷 Novembre 2026 - Janvier 2027.pdf
+      - pattern: "^MAGAZINE Direction Espagne Hors-S[ée]rie(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+        template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
     template: "{name} {year}{month} - {month_range} {year}.pdf"
+
+  - name: "Direction Italie"
+    # Matches: MAGAZINE Direction Italie - Décembre 2026-Février 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Direction Italie.*\\.pdf$"
+    delete: true
 
   - name: "Direction Japon"
     # Matches: Direction Japon Hors-Série - Septembre-Novembre 2026.pdf
@@ -1839,6 +2068,12 @@ magazines:
   - name: "Disney Princesses"
     # Matches: Disney Princesses N144 • Janvier 2026.pdf
     pattern: "^Disney Princesses N\\d+ [•·] [A-Za-zÀ-ÿ]+ \\d{4}\\.pdf$"
+    delete: true
+
+  - name: "Dr. Good"
+    # Matches: MAGAZINE Dr. Good Hors-S rie 🇫🇷 Octobre 2026.pdf
+    #          MAGAZINE Dr. Good! 🇫🇷 Novembre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Dr\\. Good.*\\.pdf$"
     delete: true
 
   - name: "e Bike"
@@ -1891,11 +2126,31 @@ magazines:
     pattern: "^El [Mm]oudjahid\\.pdf$"
     delete: true
 
+  - name: "El Mundo"
+    # Matches: JOURNAL El Mundo 2 Décembre 2026.pdf
+    #          JOURNAL El Mundo 23 Noviembre 2026.pdf
+    #          JOURNAL El Mundo 25 Noviembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?El Mundo .*\\.pdf$"
+    delete: true
+
+  - name: "El País"
+    # Matches: JOURNAL El País - 18.11.2026.pdf
+    #          JOURNAL El País - 19.11.2026.pdf
+    #          JOURNAL El País - 23 Noviembre 2026.pdf
+    #          JOURNAL El País 2 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?El Pa[ií]s .*\\.pdf$"
+    delete: true
+
   - name: "Electroniques"
     # Matches: Electroniques N171 • Decembre 2025.Pdf
     pattern: "^Electroniques N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "ELLE Canada"
+    # Matches: ELLE Canada - December 2026  January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?ELLE Canada.*\\.pdf$"
+    delete: true
 
   - name: "Elle Decoration"
     # Matches: Elle Decoration N332 • Avril 2026.pdf
@@ -1906,6 +2161,16 @@ magazines:
       - pattern: "^Elle d[eé]co - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Elle Decoration UK"
+    # Matches: Elle Decoration UK - December 2026-January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Elle Decoration UK.*\\.pdf$"
+    delete: true
+
+  - name: "Elle Hors-Série"
+    # Matches: Elle Hors-Série - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Elle Hors-S[ée]rie.*\\.pdf$"
+    delete: true
 
   - name: "Emerging Nations"
     # Matches: Emerging Nations – No. 60, February 2026.pdf
@@ -1923,6 +2188,13 @@ magazines:
       - pattern: "^Empire UK - Issue \\d+ ([A-Za-z]+) (\\d{4})_freemagazines\\.top\\.[Pp]df$"
         date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Entrepreneur USA"
+    # Matches: Entrepreneur USA - 11.12 2026.pdf
+    #          Entrepreneur USA - November-December 2026_freemagazinespdf.com.pdf
+    #          Entrepreneur USA - September October 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Entrepreneur USA.*\\.pdf$"
+    delete: true
 
   - name: "Esprit D\u00e9fense"
     # Matches: Esprit D\u00e9fense - Printemps 2026.pdf
@@ -1951,6 +2223,11 @@ magazines:
     pattern: "^Esprit_Trail_(\\d{4})_(\\d{2})_\\d{2}\\.[Pp]df$"
     date_groups: [year, month]
 
+  - name: "Esquire UK"
+    # Matches: Esquire UK - Issue 11, The Big Watch Book, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Esquire UK.*\\.pdf$"
+    delete: true
+
   - name: "Essential Guide to ChatGPT - 2nd Edition"
     # Matches: Essential Guide to ChatGPT - 2nd Edition 2026.pdf
     pattern: "^Essential Guide to ChatGPT - 2nd Edition (\\d{4})\\.[Pp]df$"
@@ -1972,11 +2249,21 @@ magazines:
     pattern: "^Explore Magazine .+\\.pdf$"
     delete: true
 
+  - name: "F - L'Art de vivre du Figaro"
+    # Matches: F - L'Art de vivre du Figaro N°56 - Hiver 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?F - L'Art de vivre du Figaro.*\\.pdf$"
+    delete: true
+
   - name: "Family Tree USA"
     # Matches: Family Tree USA – March April 2026.pdf → Family Tree USA 202603 - March April 2026.pdf
     pattern: "^Family Tree USA . ([A-Za-z]+ [A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
+
+  - name: "Fast Company"
+    # Matches: Fast Company - Winter 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Fast Company.*\\.pdf$"
+    delete: true
 
   - name: "FE Delhi"
     # Matches: FE - Delhi  - 06-03-2026.pdf → deleted
@@ -1985,8 +2272,12 @@ magazines:
 
   - name: "Femme Actuelle"
     # Matches: Femme Actuelle - 01-06-2026.pdf
-    pattern: "^Femme Actuelle - (\\d{2})-(\\d{2})-(\\d{4})\\.[Pp]df$"
-    date_groups: [day, month, year]
+    patterns:
+      - pattern: "^Femme Actuelle - (\\d{2})-(\\d{2})-(\\d{4})\\.[Pp]df$"
+        date_groups: [day, month, year]
+      # Matches: Femme Actuelle - 21 Novembre 2026.pdf
+      - pattern: "^(?:MAGAZINE )?Femme Actuelle(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "FHM CA"
     # Matches: FHM CA 03.2026 v.pdf
@@ -2027,6 +2318,9 @@ magazines:
         date_groups: [year_short, month, day]
       - pattern: "^FT Europe (\\d{2})(\\d{2})(\\d{4})_\\d+_\\d+\\.[Pp]df$"
         date_groups: [day, month, year]
+      # Matches: FT Europe - 20261116.pdf
+      - pattern: "^FT Europe - (\\d{4})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [year, month, day]
 
   - name: "Financial Times UK"
     # Matches both:
@@ -2077,8 +2371,17 @@ magazines:
 
   - name: "Financial Times Weekend UK"
     # Matches: FT Weekend UK - 31 October1 November, 2026_freemagazinespdf.com.pdf
-    pattern: "^FT Weekend UK - (\\d{1,2}) ([A-Za-z]+)\\d* [A-Za-z]+, (\\d{4})_.*\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^FT Weekend UK - (\\d{1,2}) ([A-Za-z]+)\\d* [A-Za-z]+, (\\d{4})_.*\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: FT Weekend UK - 28-29 November, 2026_freemagazinespdf.com.pdf
+      - pattern: "^FT Weekend UK - (\\d{1,2})-\\d{1,2} ([A-Za-z]+), (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [day, month_name, year]
+
+  - name: "First Class Magazine"
+    # Matches: MAGAZINE First Class Magazine 🇫🇷 Décembre 2026. Monica Belluci.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?First Class Magazine.*\\.pdf$"
+    delete: true
 
   - name: "Flight Journal"
     # Matches: Flight Journal – 202601 – January-February 2026.pdf
@@ -2108,6 +2411,11 @@ magazines:
       - pattern: "^Food_amp_Wine_USA_-_([A-Za-z]+)_(\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Food Network Magazine"
+    # Matches: Food Network Magazine - December 2026January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Food Network Magazine.*\\.pdf$"
+    delete: true
 
   - name: "Forbes US"
     # Matches: 02-26-Forbes.pdf (MM-YY-Forbes)
@@ -2161,8 +2469,12 @@ magazines:
 
   - name: "Foreign Affairs"
     # Matches: Foreign_Affairs_-_JulyAugust_2026.pdf
-    pattern: "^Foreign_Affairs_-_((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec))[A-Za-z]+_(\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Foreign_Affairs_-_((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec))[A-Za-z]+_(\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: Foreign Affairs - 11.12.2026.pdf
+      - pattern: "^Foreign Affairs - (\\d{2})\\.\\d{2}\\.(\\d{4})\\.pdf$"
+        date_groups: [month, year]
 
   - name: "Foreign Policy"
     pattern: "^Foreign Policy_[A-Za-z]+ \\d{4}\\.pdf$"
@@ -2176,6 +2488,11 @@ magazines:
     # Matches: Fortune Europe - AugSept2026.pdf
     pattern: "^Fortune Europe \\- ((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec))[A-Za-z]+(\\d{4})\\.[Pp]df$"
     date_groups: [month_name, year]
+
+  - name: "Fortune USA"
+    # Matches: Fortune USA - Volume 194 No 03, December 2026 January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Fortune USA.*\\.pdf$"
+    delete: true
 
   - name: "Fou de Patisserie"
     # Matches: Fou de Patisserie N75 • Mars-Avril 2026.pdf
@@ -2195,8 +2512,21 @@ magazines:
         date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
+  - name: "FourFourTwo Annual"
+    # Matches: FourFourTwo Annual 2027 - 9th Edition, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?FourFourTwo Annual.*\\.pdf$"
+    delete: true
+
   - name: "Franc-Tireur"
-    pattern: "^Franc-Tireur N\\d+ [•·] \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.pdf$"
+    patterns:
+      - pattern: "^Franc-Tireur N\\d+ [•·] \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.pdf$"
+      # Matches: JOURNAL Franc-Tireur 🇫🇷 30 Novembre 2026.pdf
+      - pattern: "^JOURNAL Franc-Tireur.*\\.pdf$"
+    delete: true
+
+  - name: "France Dimanche"
+    # Matches: MAGAZINE France Dimanche 🇫🇷 27 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?France Dimanche.*\\.pdf$"
     delete: true
 
   - name: "France Football"
@@ -2217,6 +2547,11 @@ magazines:
       - pattern: "^Frankfurter Allgemeine Zeitung - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
 
+  - name: "frankie Magazine"
+    # Matches: frankie Magazine - Issue 135 January-February 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?frankie Magazine.*\\.pdf$"
+    delete: true
+
   - name: "Free Astronomy"
     # Matches: Free Astronomy – March-April 2026.pdf
     pattern: "^Free Astronomy .+\\.pdf$"
@@ -2230,6 +2565,12 @@ magazines:
   - name: "FT Magazine"
     # Matches: FT Magazine.pdf
     pattern: "^FT Magazine\\.[Pp]df$"
+    delete: true
+
+  - name: "FT Weekend USA"
+    # Matches: FT Weekend USA - 05-06 December, 2026_freemagazinespdf.com.pdf
+    #          FT Weekend USA - 14-15 November, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?FT Weekend USA.*\\.pdf$"
     delete: true
 
   - name: "GADGETS Magazine"
@@ -2247,6 +2588,21 @@ magazines:
     date_groups: [month_name, year]
     template: "{name} - {year}-{month}.pdf"
 
+  - name: "Gathered Magazine"
+    # Matches: Gathered Magazine - Issue 30, 12 November 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Gathered Magazine.*\\.pdf$"
+    delete: true
+
+  - name: "Gemini - Essential Guide"
+    # Matches: Gemini - Essential Guide - Ed1 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Gemini - Essential Guide.*\\.pdf$"
+    delete: true
+
+  - name: "Généalogie Magazine"
+    # Matches: MAGAZINE Généalogie N 426-427 🇫🇷 Octobre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?G[ée]n[ée]alogie N.*\\.pdf$"
+    delete: true
+
   - name: "Geny Courses"
     pattern: "^Geny Courses - \\d{2}-\\d{2}-\\d{4}(?: - TP)?\\.pdf$"
     delete: true
@@ -2262,6 +2618,9 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Geo_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
+      # Matches: MAGAZINE Geo - Décembre 2026.pdf
+      - pattern: "^MAGAZINE Geo(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Geo France"
@@ -2296,6 +2655,11 @@ magazines:
     pattern: "^Global Times Weekend - (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [day, month_name, year]
 
+  - name: "Golf Digest USA"
+    # Matches: Golf Digest USA - December 2026  January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Golf Digest.*\\.pdf$"
+    delete: true
+
   - name: "Golf Magazine"
     # Matches: Golf Magazine N432 • Avril 2026.pdf
     pattern: "^Golf Magazine N\\d+ [•·] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
@@ -2310,6 +2674,11 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Gourmand N°\\d+ \\- ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+
+  - name: "Gramophone"
+    # Matches: Gramophone - December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Gramophone - .*\\.pdf$"
+    delete: true
 
   - name: "Guide TSMF"
     # Matches: Guide TSMF Plan D Epargne Retraite • Ed 2026.pdf
@@ -2342,8 +2711,12 @@ magazines:
 
   - name: "Guitare Classique"
     # Matches: Guitare Classique N110 • Avril-Mai-Juin 2026.pdf
-    pattern: "^Guitare Classique N\\d+ [•·] ([A-Za-z\u00C0-\u00FF]+)\\-([A-Za-z\u00C0-\u00FF]+)\\-([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, month_name, month_name, year]
+    patterns:
+      - pattern: "^Guitare Classique N\\d+ [•·] ([A-Za-z\u00C0-\u00FF]+)\\-([A-Za-z\u00C0-\u00FF]+)\\-([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, month_name, month_name, year]
+      # Matches: Guitare Classique - Novembre-Décembre 2026.pdf
+      - pattern: "^Guitare Classique(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ([A-Za-zÀ-ÿ]+)-[A-Za-zÀ-ÿ]+ (\\d{4})\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Géoéconomie"
@@ -2363,6 +2736,11 @@ magazines:
       - pattern: "^Handelsblatt - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
 
+  - name: "Happiful Magazine"
+    # Matches: Happiful Magazine - Issue 116, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Happiful.*\\.pdf$"
+    delete: true
+
   - name: "Harmonie Santé"
     # Matches: Harmonie Santé - Juin 2026.pdf
     pattern: "^Harmonie Santé - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
@@ -2379,6 +2757,32 @@ magazines:
     pattern: "^Herald Sun - (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [day, month_name, year]
 
+  - name: "Hi-Fi Choice"
+    # Matches: Hi-Fi Choice - Issue 548, January 2027_freemagazinespdf.com.pdf
+    pattern: "^Hi-Fi Choice - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}-{month}.pdf"
+
+  - name: "History Extra"
+    # Matches: History Extra - Christmas 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?History Extra.*\\.pdf$"
+    delete: true
+
+  - name: "Home Beautiful Specials"
+    # Matches: Home Beautiful Specials - kitchens & bathrooms laundries, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Home Beautiful Specials.*\\.pdf$"
+    delete: true
+
+  - name: "Homes & Antiques"
+    # Matches: Homes & Antiques - January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Homes & Antiques.*\\.pdf$"
+    delete: true
+
+  - name: "Homes & Gardens UK"
+    # Matches: Homes & Gardens UK - January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Homes & Gardens UK.*\\.pdf$"
+    delete: true
+
   - name: "How It Works"
     # Matches regular issues and special editions whose source timestamps supply the date
     patterns:
@@ -2390,6 +2794,10 @@ magazines:
         template: "{original}"
       - pattern: "^How_It_Works_.+_(\\d{2})(\\d{2})(\\d{2})_\\d+\\.[Pp]df$"
         date_groups: [year_short, month, day]
+        template: "{original}"
+      # Matches: How It Works - Issue 223, 2026_freemagazinespdf.com.pdf
+      - pattern: "^How It Works - Issue \\d+, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [year]
         template: "{original}"
 
   - name: "How To Hack Your Life With ChatGPT"
@@ -2436,6 +2844,10 @@ magazines:
         date_groups: [year]
       - pattern: "^History of War I\\d+ (\\d{4})_freemagazines\\.top\\.[Pp]df$"
         date_groups: [year]
+      # Matches: History of War Issue 166, 2026_freemagazinespdf.com.pdf
+      - pattern: "^History of War Issue \\d+, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [year]
+        template: "{original}"
     template: "{name} - {year}.pdf"
 
   - name: "Horizons"
@@ -2462,7 +2874,15 @@ magazines:
         date_groups: [year, month]
       - pattern: "^Ideal Home UK [–-] ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: Ideal Home UK - January 2027_freemagazinespdf.com.pdf
+      - pattern: "^Ideal Home UK - ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Ideas South Africa"
+    # Matches: Ideas South Africa - No.54 Holiday 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Ideas South Africa.*\\.pdf$"
+    delete: true
 
   - name: "ImagineFX Book of Japan"
     # Matches: ImagineFX_Book_of_Japan_Ed6_2026.pdf
@@ -2514,6 +2934,12 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^JOURNAL Investir 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Investir 🇫🇷 28 Novembre 26.pdf
+      - pattern: "^(?:JOURNAL|MAGAZINE) Investir(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+) (\\d{2})\\.pdf$"
+        date_groups: [day, month_name, year_short]
+      # Matches: JOURNAL Investir 141126.pdf
+      - pattern: "^(?:JOURNAL|MAGAZINE) Investir(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
 
   - name: "iPad Complete Manual"
     # Matches: iPad Complete Manual 2026.pdf
@@ -2550,6 +2976,11 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^IT for Business - ([A-Za-zÀ-ÿ]+)-([A-Za-zÀ-ÿ]+) (\\d{4}) 🇫🇷  \\.[Pp]df$"
         date_groups: [month_name, month_name, year]
+
+  - name: "Italia! Guide"
+    # Matches: Italia! Guide - Annual 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Italia! Guide.*\\.pdf$"
+    delete: true
 
   - name: "Italie"
     # Matches: Italie – Rebond du revenu disponible au T3.pdf
@@ -2628,7 +3059,20 @@ magazines:
         date_groups: [month_name, year]
 
   - name: "Kitchen & Bath Design News"
-    pattern: "^Kitchen & Bath Design News - [A-Za-z]+ \\d{4}_\\d+_\\d+\\.[Pp]df$"
+    patterns:
+      - pattern: "^Kitchen & Bath Design News - [A-Za-z]+ \\d{4}_\\d+_\\d+\\.[Pp]df$"
+      # Matches: Kitchen & Bath Design News - November December 2026_freemagazinespdf.com.pdf
+      - pattern: "^Kitchen & Bath Design News - .*\\.pdf$"
+    delete: true
+
+  - name: "Kitchens & Bathrooms Quarterly"
+    # Matches: Kitchens & Bathrooms Quarterly - Vol. 33 No. 2, 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Kitchens & Bathrooms Quarterly.*\\.pdf$"
+    delete: true
+
+  - name: "Kitchens Bedrooms & Bathrooms"
+    # Matches: Kitchens Bedrooms & Bathrooms - January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Kitchens Bedrooms & Bathrooms.*\\.pdf$"
     delete: true
 
   - name: "Korea JoongAng Daily"
@@ -2667,6 +3111,9 @@ magazines:
       - # Matches: L'Auto_Journal_2026_09_3.pdf
         pattern: "^L'Auto_Journal_(\\d{4})_(\\d{2})_(\\d{1,2})\\.[Pp]df$"
         date_groups: [year, month, day]
+      # Matches: MAGAZINE L Auto-Journal 🇫🇷 26 Novembre 2026.pdf
+      - pattern: "^MAGAZINE L'? ?Auto-Journal(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "L Automobile Magazine"
     # Matches both:
@@ -2683,6 +3130,11 @@ magazines:
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "L'Ami des Jardins"
+    # Matches: MAGAZINE L'Ami des Jardins 🇫🇷 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?L'Ami des Jardins.*\\.pdf$"
+    delete: true
 
   - name: "L'Automobile Nouvelles Énergies"
     # Matches: L_Automobile Nouvelles Énergies N°22 2026.pdf
@@ -2892,6 +3344,15 @@ magazines:
         template: "{original}"
       - pattern: "^MAGAZINE L' ?[Ee]quipe Magazine 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL L' Équipe 🇫🇷 04 Décembre 2026.pdf
+      - pattern: "^JOURNAL L ?' ?[ÉE]quipe(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL L 'Équipe 🇫🇷 171126.pdf
+      - pattern: "^JOURNAL L ?' ?[ÉE]quipe(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
+      # Matches: JOURNAL L' Équipe 🇫🇷 21 11 2026.pdf
+      - pattern: "^JOURNAL L ?' ?[ÉE]quipe(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "L Equipe Supplement"
@@ -2922,7 +3383,10 @@ magazines:
 
   - name: "l Humanite magazine"
     # Matches: l Humanite magazine N994 • 12 au 18 Mars 2026.pdf
-    pattern: "^[Ll] Humanite magazine N\\d+ [•·] .+\\.pdf$"
+    patterns:
+      - pattern: "^[Ll] Humanite magazine N\\d+ [•·] .+\\.pdf$"
+      # Matches: MAGAZINE L Humanité Magazine 🇫🇷 3 Décembre 2026.pdf
+      - pattern: "^MAGAZINE L'? ?Humanit[ée] Magazine.*\\.pdf$"
     delete: true
 
   - name: "L Independant Catalan"
@@ -2979,6 +3443,11 @@ magazines:
     pattern: "^L'Echo le R[eé]gional - \\d{2}-\\d{2}-\\d{4}(?: - TP)?\\.pdf$"
     delete: true
 
+  - name: "L'Equipe Magazine"
+    # Matches: L'Equipe Magazine - 2 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?L'?[ÉE]quipe Magazine.*\\.pdf$"
+    delete: true
+
   - name: "L'Est-Eclair"
     pattern: "^L'Est-Eclair - \\d{2}-\\d{2}-\\d{4}(?: - TP)?\\.pdf$"
     delete: true
@@ -3013,6 +3482,14 @@ magazines:
       - pattern: "^L Express N\\d+ . (\\d{1,2}) (?:[A-Za-zÀ-ÿ]+ )?au (?:\\d{1,2}(?:er)? )?([A-Za-zÀ-ÿ]+) (\\d{4})(?:_\\d{6}_\\d{6})?\\.[Pp]df$"
         date_groups: [day, month_name, year]
         template: "{original}"
+      # Matches: MAGAZINE L Express - 26 Novembre 2026.pdf
+      - pattern: "^MAGAZINE L[' ]?Express(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+        template: "{name} - {year}{month}{day}.pdf"
+      # Matches: MAGAZINE L'Express N3933 du 19 au 25 Novembre 2026.pdf
+      - pattern: "^MAGAZINE L'Express (?:N ?|no )\\d+ (?:semaine )?du (\\d{1,2}) au \\d{1,2} ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [day, month_name, year]
+        template: "{name} - {year}{month}{day}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "L'Expression"
@@ -3075,6 +3552,12 @@ magazines:
       # Matches: JOURNAL L'Humanité du 03 Novembre 2026.pdf
       - pattern: "^JOURNAL L'[Hh]umanité du (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL L'humanité 🇫🇷 03 Décembre 2026.pdf
+      - pattern: "^JOURNAL L' ?Humanit[ée](?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL L' Humanité 🇫🇷 16112026.pdf
+      - pattern: "^JOURNAL L' ?Humanit[ée](?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "L'Informaticien"
     # Matches: L'Informaticien - Juin 2026.pdf
@@ -3095,6 +3578,11 @@ magazines:
     pattern: "^L'Officiel du Cycle - .+ (\\d{4})\\.[Pp]df$"
     date_groups: [year]
     template: "{name} - {year}.pdf"
+
+  - name: "L'Officiel Paris"
+    # Matches: MAGAZINE L Officiel Paris 🇫🇷 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?L'? ?Officiel Paris.*\\.pdf$"
+    delete: true
 
   - name: "L'Opinion"
     # Matches:
@@ -3183,6 +3671,12 @@ magazines:
       # Matches: JOURNAL L'Opinion 🇫🇷 12 novembre.pdf
       - pattern: "^JOURNAL L'?Opinion 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+)\\.[Pp]df$"
         date_groups: [day, month_name]
+      # Matches: JOURNAL L Opinion 🇫🇷 1er d cembre 2026.pdf
+      - pattern: "^JOURNAL L'? ?Opinion(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL L' Opinion 🇫🇷 04122026.pdf
+      - pattern: "^JOURNAL L'? ?Opinion(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "L'Orient-Le Jour"
     # Matches: L Orient-Le Jour • Vendredi 27 Fevrier 2026.pdf
@@ -3199,6 +3693,11 @@ magazines:
     # Matches all L'Union editions: L'Union Edition de Laon - 11-03-2026.pdf, etc.
     # TP suffix is stripped automatically before matching
     pattern: "^L'Union[_ ]Edition[_ ]d.+\\d{2}[_-]\\d{2}[_-]\\d{4}.*\\.pdf$"
+    delete: true
+
+  - name: "L'Univers de la Maison"
+    # Matches: L'Univers de la Maison - Automne 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?L'Univers de la Maison.*\\.pdf$"
     delete: true
 
   - name: "La Bulgarie"
@@ -3245,10 +3744,16 @@ magazines:
       # Matches: croix13112026.pdf
       - pattern: "^croix(\\d{2})(\\d{2})(\\d{4})\\.[Pp]df$"
         date_groups: [day, month, year]
+      # Matches: JOURNAL La Croix 🇫🇷 1er Décembre 2026.pdf
+      - pattern: "^JOURNAL La Croix(?! L)(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "La Croix L'Hebdo"
     # Matches: La Croix L'Hebdo • Semaine du 27 Mars 2026.pdf
-    pattern: "^La Croix L'Hebdo.*\\.pdf$"
+    patterns:
+      - pattern: "^La Croix L'Hebdo.*\\.pdf$"
+      # Matches: MAGAZINE La Croix L Hebdo 🇫🇷 04 Décembre 2026.pdf
+      - pattern: "^MAGAZINE La Croix L'? ?Hebdo.*\\.pdf$"
     delete: true
 
   - name: "La Dépêche du Midi Haute-Garonne"
@@ -3295,6 +3800,11 @@ magazines:
     # Matches: La Gazette des Courses - 20260310.pdf
     #          La Gazette des Courses • Mardi 10 Mars 2026.pdf
     pattern: "^La Gazette des Courses [•·\\-] .+\\.pdf$"
+    delete: true
+
+  - name: "La Gazette Drouot"
+    # Matches: MAGAZINE La Gazette Drouot 🇫🇷 27 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?La Gazette Drouot.*\\.pdf$"
     delete: true
 
   - name: "La Gazette du Val d'Oise"
@@ -3349,6 +3859,9 @@ magazines:
         date_groups: [day, month, year]
       - pattern: "^JOURNAL La Provence 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL La Provence - 18 Novembre 2026.pdf
+      - pattern: "^JOURNAL La Provence(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "La Provence Aix-en-Provence Pays d Aix"
     pattern: "^La Provence Aix-en-Provence Pays d Aix.*\\.pdf$"
@@ -3402,13 +3915,27 @@ magazines:
       - pattern: "^La_Revue_du_Vin_de_France_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE La Revue du Vin de France - Décembre 2026-Janvier 2027.pdf
+      - pattern: "^MAGAZINE La Revue du Vin de France(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "La Revue Française de Généalogie"
     # Matches: La revue francaise de Genealogie N283 • Avril-Mai 2026.pdf
-    pattern: "^La revue francaise de Genealogie N\\d+ [•·-] ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_range, year]
+    patterns:
+      - pattern: "^La revue francaise de Genealogie N\\d+ [•·-] ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_range, year]
+      # Matches: MAGAZINE La Revue française de Généalogie 🇫🇷 Décembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE La Revue fran[cç]aise de G[ée]n[ée]alogie(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+        template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
     template: "{name} {year}{month} - {month_range} {year}.pdf"
+
+  - name: "La stratégie des sentinelles"
+    # Matches: La stratégie des sentinelles (aiffvé - laplagne) 01-05.pdf
+    pattern: "^La strat[ée]gie des sentinelles.*\\.pdf$"
+    date_groups: []
+    template: "{original}"
 
   - name: "La Tribune"
     # Matches: La Tribune - 5 Mars 2026.pdf
@@ -3433,11 +3960,21 @@ magazines:
       # Matches: JOURNAL La Tribune 🇫🇷 5 Novembre 2026.pdf
       - pattern: "^JOURNAL La Tribune 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL La Tribune - 14 Novembre 2026.pdf
+      - pattern: "^JOURNAL La Tribune(?! du Dimanche)(?: du)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL La Tribune 🇫🇷 211126.pdf
+      - pattern: "^JOURNAL La Tribune(?! du Dimanche)(?: du)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
 
   - name: "La Tribune Dimanche"
     # Matches: La Tribune Dimanche du 29 Mars 2026.pdf
-    pattern: "^La Tribune Dimanche du (\\d+) ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^La Tribune Dimanche du (\\d+) ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL La Tribune du Dimanche 🇫🇷 22 Novembre 2026.pdf
+      - pattern: "^JOURNAL La Tribune du Dimanche(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "La Tribune Quotidien"
     pattern: "^La Tribune Quotidien - \\d{2}-\\d{2}-\\d{4}(?: - TP)?\\.pdf$"
@@ -3517,6 +4054,17 @@ magazines:
       # Matches: JOURNAL Le Canard Enchaîné 🇫🇷 du 11 Novembre 2026 2.pdf
       - pattern: "^JOURNAL Le Canard [Ee]ncha[iî]n[eé] 🇫🇷 du (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4}) \\d+\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Le Canard Enchaîné du 25 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Le Canard [Ee]ncha[iî]n[ée] du (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [day, month_name, year]
+      # Merged from former 'Canard Enchaine' delete entry (issue number only, no date)
+      - pattern: "^canard\\d+\\.pdf$"
+        date_groups: []
+        template: "{original}"
+      # Merged from former 'Canard Enchaine' delete entry (issue number only, no date)
+      - pattern: "^Canard\\d+_\\d+_\\d+\\.[Pp]df$"
+        date_groups: []
+        template: "{original}"
 
   - name: "Le Chasseur Français Hors-Série"
     pattern: "^Le Chasseur Français Hors-Série - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
@@ -3659,6 +4207,18 @@ magazines:
       # Matches: JOURNAL Le Figaro 🇫🇷 lundi 9 novembre.pdf
       - pattern: "^JOURNAL Le Figaro 🇫🇷 [A-Za-zÀ-ÿ]+ (\\d{1,2}) ([A-Za-zÀ-ÿ]+)\\.[Pp]df$"
         date_groups: [day, month_name]
+      # Matches: JOURNAL Le Figaro 🇫🇷 03 Décembre 2026.pdf
+      - pattern: "^JOURNAL (?:Le )?Figaro(?! Sport)(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL Figaro - 16 Novembre 26.pdf
+      - pattern: "^JOURNAL (?:Le )?Figaro(?! Sport)(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+) (\\d{2})\\.pdf$"
+        date_groups: [day, month_name, year_short]
+      # Matches: JOURNAL Figaro 141126.pdf
+      - pattern: "^JOURNAL (?:Le )?Figaro(?! Sport)(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
+      # Matches: JOURNAL Le Figaro 🇫🇷 Samedi 28 et Dimanche 29 novembre 2026.pdf
+      - pattern: "^JOURNAL Le Figaro(?: 🇫🇷)? Samedi (\\d{1,2}) et Dimanche \\d{1,2} ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [day, month_name, year]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "Le Figaro Histoire"
@@ -3668,6 +4228,9 @@ magazines:
         date_groups: [year, month]
       - pattern: "^Le Figaro Histoire - ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_range, year]
+      # Matches: MAGAZINE Le Figaro Histoire 🇫🇷 Décembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Le Figaro Histoire(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "Le Figaro Magazine"
     # Matches: Le Figaro Magazine - 6 Mars 2026.pdf → Le Figaro Magazine - 2026-03-06.pdf
@@ -3712,7 +4275,16 @@ magazines:
 
   - name: "Le Figaro Sport (JOURNAL prefix)"
     # Matches: JOURNAL Le Figaro Sport — 18 Août 2026.pdf
-    pattern: "^JOURNAL Le Figaro Sport [–—-] \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^JOURNAL Le Figaro Sport [–—-] \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: JOURNAL Le Figaro Sport - 17 novembre 2026-.pdf
+      - pattern: "^JOURNAL Le Figaro Sport\\b.*\\.pdf$"
+    delete: true
+
+  - name: "Le Film Français"
+    # Matches: Le film français - 13 Novembre 2026.pdf
+    #          MAGAZINE Le Film Français 🇫🇷 04 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Le Film Fran[cç]ais.*\\.pdf$"
     delete: true
 
   - name: "Le Havre Infos"
@@ -3740,8 +4312,12 @@ magazines:
 
   - name: "Le Journal de la Maison Hors-Série"
     # Matches: Le Journal de la Maison Hors-Série - Printemps 2026.pdf
-    pattern: "^Le Journal de la Maison Hors-S[ée]rie - ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [season, year]
+    patterns:
+      - pattern: "^Le Journal de la Maison Hors-S[ée]rie - ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [season, year]
+      # Matches: MAGAZINE Le_Journal_de_la_Maison H.Série 🇫🇷 Hiver_2026-2027.pdf
+      - pattern: "^MAGAZINE Le_Journal_de_la_Maison H\\.S[ée]rie(?: 🇫🇷)? ([A-Za-zÀ-ÿ]+)_\\d{4}-(\\d{4})\\.pdf$"
+        date_groups: [season, year]
 
   - name: "Le Journal de Mickey"
     # Matches both:
@@ -3775,6 +4351,9 @@ magazines:
       - pattern: "^Le Journal de Spirou N\\d+\\.[Pp]df$"
         date_groups: []
         template: "{original}"
+      # Matches: MAGAZINE Le Journal de Spirou 🇫🇷 18 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Le Journal de Spirou(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Le Journal du Dimanche"
     # Matches: Le Journal du Dimanche - 29 Mars 2026.pdf
@@ -3785,6 +4364,14 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^JOURNAL Le Journal [Dd]u Dimanche(?: N°\\d+ Du| -) (\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL Le Journal du Dimanche 🇫🇷 22 Novembre 2026.pdf
+      - pattern: "^JOURNAL Le Journal du Dimanche(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+
+  - name: "Le Menu French Edition"
+    # Matches: Le Menu French Edition - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Le Menu French Edition.*\\.pdf$"
+    delete: true
 
   - name: "Le Monde"
     # Matches:
@@ -3905,6 +4492,12 @@ magazines:
       # Matches: MAGAZINE Magazine Le Monde 24 10 2026 🇫🇷..pdf
       - pattern: "^MAGAZINE Magazine Le Monde (\\d{2}) (\\d{2}) (\\d{4}) 🇫🇷(?:.*)?\\.[Pp]df$"
         date_groups: [day, month, year]
+      # Matches: JOURNAL Le Monde - 20-11-2026.pdf
+      - pattern: "^JOURNAL Le Monde(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
+      # Matches: JOURNAL Le Monde du week-end 🇫🇷 28 29 novembre 2026.pdf
+      - pattern: "^JOURNAL Le Monde du week-end(?: 🇫🇷)? (\\d{1,2}) \\d{1,2} ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [day, month_name, year]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "Le Monde des Ados"
@@ -3949,6 +4542,8 @@ magazines:
       - pattern: "^Le Monde diplomatique Maniere de Voir N\\d+ [•·] [A-Za-zÀ-ÿ]+\\-[A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
       - pattern: "^MAGAZINE Le Monde diplomatique Maniere de Voir [A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
       - pattern: "^Le_Monde_diplomatique_Manière_de_Voir_\\d{4}_\\d{2}_\\d{1,2}\\.[Pp]df$"
+      # Matches: Maniere de Voir N 210 - Décembre 2026  Janvier 027.pdf
+      - pattern: "^Mani[èe]re de Voir.*\\.pdf$"
     delete: true
 
   - name: "Le Monde du Camping-Car"
@@ -4023,6 +4618,9 @@ magazines:
       # Matches: lobs011026.pdf
       - pattern: "^lobs(\\d{2})(\\d{2})(\\d{2})\\.[Pp]df$"
         date_groups: [day, month, year_short]
+      # Matches: MAGAZINE Le Nouvel Obs - 26 Novembre 2026.pdf
+      - pattern: "^MAGAZINE (?:Le )?Nouvel Obs(?: du)?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Le Parisien"
     # Matches:
@@ -4089,11 +4687,24 @@ magazines:
       # Matches: JOURNAL Le Parisien 🇫🇷 19102026.pdf
       - pattern: "^JOURNAL Le Parisien 🇫🇷 (\\d{2})(\\d{2})(\\d{4})\\.[Pp]df$"
         date_groups: [day, month, year]
+      # Matches: JOURNAL Le Parisien - 19112026.pdf
+      - pattern: "^JOURNAL Le Parisien(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "Le Parisien Magazine"
     # Matches: Le Parisien Magazine - 9 Octobre 2026 🇫🇷 ..pdf
-    pattern: "^Le Parisien Magazine - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})(?: 🇫🇷)?(?:.*)?\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^Le Parisien Magazine - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})(?: 🇫🇷)?(?:.*)?\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Le Parisien Magazine 🇫🇷 04 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Le Parisien Magazine(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+
+  - name: "Le Particulier"
+    # Matches: Le Particulier Hors-Série - Juin 2026.pdf
+    #          MAGAZINE Le Particulier 🇫🇷 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Le Particulier(?! (?:Conso|Immobilier|Vie Pratique)).*\\.pdf$"
+    delete: true
 
   - name: "Le Particulier Conso"
     # Matches: Le Particulier Conso - Septembre 2026.pdf
@@ -4177,9 +4788,15 @@ magazines:
       # Matches: MAGAZINE Le Point 🇫🇷 12 Novembre 2026.pdf
       - pattern: "^MAGAZINE Le Point(?: 🇫🇷)? -? ?(\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Le Point du 12 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Le Point du(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Le Revenu Hors-Serie"
-    pattern: "^Le Revenu Hors-S[ée]rie - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^Le Revenu Hors-S[ée]rie - [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: MAGAZINE Le Revenu Hors-Serie 🇫🇷 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Le Revenu Hors-S[ée]rie.*\\.pdf$"
     delete: true
 
   - name: "Le Revenu Magazine"
@@ -4386,6 +5003,12 @@ magazines:
         date_groups: [day, month, year_short]
       - pattern: "^JOURNAL Les Echos 🇫🇷 (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL Les Echos0 🇫🇷 07 Décembre 2026.pdf
+      - pattern: "^JOURNAL Les [ÉE]chos0?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL Les Echos - 191126.pdf
+      - pattern: "^JOURNAL Les [ÉE]chos0?(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "Les Grands Dossiers de Diplomatie"
@@ -4402,6 +5025,11 @@ magazines:
   - name: "Les Informations Dieppoises"
     # Matches: Les Informations Dieppoises - 10-03-2026 - TP.pdf
     pattern: "^Les Informations Dieppoises.*\\.pdf$"
+    delete: true
+
+  - name: "Les Inrockuptibles"
+    # Matches: MAGAZINE Les Inrockuptibles 🇫🇷 Décembre 2026 Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Les Inrockuptibles.*\\.pdf$"
     delete: true
 
   - name: "Les Tresors de Picsou"
@@ -4474,6 +5102,15 @@ magazines:
       # Matches: JOURNAL Libération du 03 Novembre 2026.pdf
       - pattern: "^JOURNAL Lib[eé]ration du (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL Libération 🇫🇷 03 Décembre 2026.pdf
+      - pattern: "^JOURNAL Lib[ée]ration(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL Libération - 16 Novembre 26.pdf
+      - pattern: "^JOURNAL Lib[ée]ration(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+) (\\d{2})\\.pdf$"
+        date_groups: [day, month_name, year_short]
+      # Matches: JOURNAL Libération - 191126.pdf
+      - pattern: "^JOURNAL Lib[ée]ration(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "Linux USA"
@@ -4481,6 +5118,16 @@ magazines:
     pattern: "^Linux USA N\\d+, ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "lobd"
+    # Matches: lobd031226.pdf
+    pattern: "^lobd\\d{6}\\.pdf$"
+    delete: true
+
+  - name: "Loco-Revue"
+    # Matches: MAGAZINE Loco-Revue - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Loco-Revue.*\\.pdf$"
+    delete: true
 
   - name: "Los Angeles Times"
     # Matches: Los Angeles Times - 16 March 2026.pdf
@@ -4522,6 +5169,9 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Mac Life UK [–-] Issue \\d+, ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
         date_groups: [season, year]
+      # Matches: MacLife UK - Issue 253, January 2027_freemagazinespdf.com.pdf
+      - pattern: "^MacLife UK - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Macworld"
@@ -4563,6 +5213,31 @@ magazines:
     pattern: "^\\d+\\. Magazine MAD - suppl[eé]ment LE SOIR\\.pdf$"
     delete: true
 
+  - name: "Maison Actuelle"
+    # Matches: Maison Actuelle - Novembre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Maison Actuelle.*\\.pdf$"
+    delete: true
+
+  - name: "Maisons à Vivre"
+    # Matches: Maisons à Vivre - Octobre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Maisons [àa] Vivre.*\\.pdf$"
+    delete: true
+
+  - name: "Maisons Côté Ouest"
+    # Matches: Maisons Côté Ouest - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Maisons C[ôo]t[ée] Ouest.*\\.pdf$"
+    delete: true
+
+  - name: "Maisons Côté Sud"
+    # Matches: Maisons Côté Sud - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Maisons C[ôo]t[ée] Sud.*\\.pdf$"
+    delete: true
+
+  - name: "Maisons et Art de Vivre"
+    # Matches: MAGAZINE Maisons et Art de Vivre 🇫🇷 Campagne H. Série Le Grand Almanach 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Maisons et Art de Vivre.*\\.pdf$"
+    delete: true
+
   - name: "Manila Standard"
     # Matches: 🇵🇭 Manila Std.pdf-20260309.pdf
     pattern: "^.*Manila Std\\.pdf-.*\\.pdf$"
@@ -4570,8 +5245,17 @@ magazines:
 
   - name: "Marianne"
     # Matches: Marianne - 5 Mars 2026.pdf → Marianne - 2026-03-05.pdf
-    pattern: "^Marianne - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^Marianne - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Marianne - 19 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Marianne(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+
+  - name: "Marie France"
+    # Matches: MAGAZINE Marie France 🇫🇷 Décembre 2026 Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Marie France.*\\.pdf$"
+    delete: true
 
   - name: "Marmiton"
     # Matches: Marmiton N88 - Mars-Avril 2026.pdf
@@ -4608,6 +5292,9 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^Maxi N\\d+ [•·] (\\d{1,2}) au \\d{1,2} ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Maxi France - 16 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Maxi France(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Maxi Cuisine"
     # Matches: Maxi Cuisine N184 • Octobre 2025.Pdf
@@ -4621,8 +5308,12 @@ magazines:
 
   - name: "Maxi Hors-Série Cuisine"
     # Matches: Maxi Hors-Série Cuisine - Septembre-Octobre 2026.pdf
-    pattern: "^Maxi Hors-S[eé]rie Cuisine - ([A-Za-zÀ-ÿ]+)-([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, month_name, year]
+    patterns:
+      - pattern: "^Maxi Hors-S[eé]rie Cuisine - ([A-Za-zÀ-ÿ]+)-([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, month_name, year]
+      # Matches: MAGAZINE Maxi Hors-Série Cuisine - Décembre 2026 - Janvier 2027.pdf
+      - pattern: "^MAGAZINE Maxi Hors-S[ée]rie Cuisine(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Maximum PC"
@@ -4633,7 +5324,10 @@ magazines:
 
   - name: "Mediapart"
     # Matches: Mediapart • Lundi 31 Aout 2026.pdf
-    pattern: "^Mediapart [•·] [A-Za-zÀ-ÿ]+ \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^Mediapart [•·] [A-Za-zÀ-ÿ]+ \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: JOURNAL Mediapart Du Samedi 14 Novembre 2026.pdf
+      - pattern: "^JOURNAL Mediapart.*\\.pdf$"
     delete: true
 
   - name: "Men's Fitness Guide"
@@ -4687,6 +5381,19 @@ magazines:
     date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
+  - name: "Midi Olympique Magazine"
+    # Matches: Midi Olympique Magazine - Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Midi Olympique Magazine.*\\.pdf$"
+    delete: true
+
+  - name: "Midi Olympique Rouge"
+    # Matches: JOURNAL Midi Olympique Rouge - 23 Novembre 2026.pdf
+    #          JOURNAL Midi Olympique Rouge 🇫🇷 07 Décembre 2026.pdf
+    #          JOURNAL Midi Olympique Rouge 🇫🇷 30 Novembre 2026.pdf
+    #          Midi Olympique Rouge - 16 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Midi Olympique Rouge.*\\.pdf$"
+    delete: true
+
   - name: "Mieux Vivre Votre Argent"
     # Matches: Mieux Vivre Votre Argent - Juillet-Août 2026.pdf
     #          Mieux Vivre Votre Argent N525 • Juillet-Aout 2026.pdf
@@ -4699,13 +5406,23 @@ magazines:
 
   - name: "Midi Libre Montpellier Lunel"
     # Matches: Midi Libre Montpellier Lunel.Pdf
-    pattern: "^Midi Libre Montpellier Lunel\\.[Pp]df$"
+    patterns:
+      - pattern: "^Midi Libre Montpellier Lunel\\.[Pp]df$"
+      # Matches: JOURNAL Midi Libre Montpellier 2 décembre 2026.pdf
+      - pattern: "^JOURNAL Midi Libre Montpellier.*\\.pdf$"
     delete: true
 
   - name: "Midi Olympique Vert"
     # Matches: Midi Olympique Vert - 6 Mars 2026.pdf → Midi Olympique Vert - 2026-03-06.pdf
-    pattern: "^Midi Olympique Vert - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^Midi Olympique Vert - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL Midi Olympique Vert - 13 Novembre 2026.pdf
+      - pattern: "^(?:JOURNAL|MAGAZINE) Midi Olympique Vert(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Midi Olympique vert 13-11-2026.pdf
+      - pattern: "^(?:JOURNAL|MAGAZINE) Midi Olympique Vert(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "Militaria"
     # Matches: Militaria N42 - Juin 2026.pdf
@@ -4758,6 +5475,10 @@ magazines:
       - pattern: "^Modes_Travaux_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE Modes Travaux H. Série 🇫🇷 N 51 2026.pdf
+      - pattern: "^MAGAZINE Modes (?:& )?Travaux H\\. ?S[ée]rie(?: 🇫🇷)? N \\d+ (\\d{4})\\.pdf$"
+        date_groups: [year]
+        template: "{original}"
 
   - name: "Modèle Magazine"
     # Matches: Modèle Magazine N42 2026.pdf
@@ -4771,7 +5492,10 @@ magazines:
     template: "{name} {year}-{month}.pdf"
 
   - name: "Mon Jardin & ma maison"
-    pattern: "^Mon Jardin & ma maison N\\d+ [•·] [A-Za-zÀ-ÿ]+ \\d{4}\\.pdf$"
+    patterns:
+      - pattern: "^Mon Jardin & ma maison N\\d+ [•·] [A-Za-zÀ-ÿ]+ \\d{4}\\.pdf$"
+      # Matches: MAGAZINE Mon Jardin Ma Maison 🇫🇷 D cembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Mon Jardin (?:& )?Ma Maison.*\\.pdf$"
     delete: true
 
   - name: "Mon Quotidien"
@@ -4795,6 +5519,11 @@ magazines:
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
+  - name: "Money Australia"
+    # Matches: Money Australia - Issue 306, December 2026 January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Money Australia.*\\.pdf$"
+    delete: true
+
   - name: "Montagnes magazine"
     # Matches: Montagnes magazine N551 • Juin 2026.pdf
     #          Montagnes Magazine Nº522 Juillet 2026.pdf (ordinal N, no bullet)
@@ -4802,6 +5531,9 @@ magazines:
       - pattern: "^Montagnes magazine N\\d+ [•·] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
       - pattern: "^Montagnes Magazine Nº\\d+ ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: Montagnes Magazine - Décembre 2026.pdf
+      - pattern: "^Montagnes Magazine(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
@@ -4819,11 +5551,26 @@ magazines:
   - name: "MoneyWeek"
     # Matches: MoneyWeek 06 March 2026.pdf → MoneyWeek - 2026-03-06.pdf
     #          MoneyWeek 10  July 2026.pdf (double space)
-    pattern: "^MoneyWeek (\\d{2}) +([A-Za-z]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [day, month_name, year]
+    patterns:
+      - pattern: "^MoneyWeek (\\d{2}) +([A-Za-z]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [day, month_name, year]
+      # Matches: MoneyWeek - Issue 1340, 27 November 2026_freemagazinespdf.com.pdf
+      - pattern: "^MoneyWeek - Issue \\d+, (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "MoneyWeek (underscore)"
     pattern: "^MoneyWeek_\\d+\\.pdf$"
+    delete: true
+
+  - name: "Moto Journal"
+    # Matches: Moto Journal - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Moto Journal - .*\\.pdf$"
+    delete: true
+
+  - name: "Moto Revue"
+    # Matches: MAGAZINE Moto Revue - Décembre 2026.pdf
+    #          MAGAZINE Moto Revue Classic Hs N.05 - Juin 2020.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Moto Revue.*\\.pdf$"
     delete: true
 
   - name: "Motor Sport Magazine"
@@ -4839,6 +5586,18 @@ magazines:
     pattern: "^Motor Trend [–-] ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
     date_groups: [season, year]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Moustique"
+    # Matches: MAGAZINE Moustique Magazine - 18 Novembre 2026.pdf
+    #          MAGAZINE Moustique Magazine - 2 Décembre 2026.pdf
+    #          MAGAZINE Moustique Magazine 🇫🇷 25 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Moustique.*\\.pdf$"
+    delete: true
+
+  - name: "Mundo Deportivo"
+    # Matches: JOURNAL Mundo Deportivo – 02.12.2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Mundo Deportivo.*\\.pdf$"
+    delete: true
 
   - name: "National Geographic History"
     # Matches: National Geographic History 202603 – March-April 2026.pdf
@@ -4884,6 +5643,9 @@ magazines:
         date_groups: [month, year]
       - pattern: "^National Geographic Traveller UK - ([A-Za-z]+) (\\d{4})_.*\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: National Geographic Traveller UK - January-February 2027_freemagazinespdf.com.pdf
+      - pattern: "^National Geographic Traveller UK - ([A-Za-z]+)-[A-Za-z]+ (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
 
   - name: "National Geographic UK"
@@ -4897,11 +5659,27 @@ magazines:
         date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
 
+  - name: "National Geographic USA"
+    # Matches: National Geographic USA - Vol. 250, No. 06, December 2026_freemagazinespdf.com.pdf
+    #          MAGAZINE National Geographic USA 🇬🇧 Meilleurs photos. Déc 26.pdf
+    patterns:
+      - pattern: "^National Geographic USA - Vol\\. \\d+, No\\. \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
+      - pattern: "^MAGAZINE National Geographic USA(?: 🇬🇧)? Meilleure?s photos\\. ([A-Za-zÀ-ÿ]+) (\\d{2})\\.pdf$"
+        date_groups: [month_name, year_short]
+        template: "{name} {year}-{month} - Meilleures photos.pdf"
+    template: "{name} {year}-{month}.pdf"
+
   - name: "National Review"
     # Matches: National Review_May 2026.pdf
     pattern: "^National Review_([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Neptune France"
+    # Matches: Neptune France - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Neptune France.*\\.pdf$"
+    delete: true
 
   - name: "New Scientist"
     # Matches:
@@ -4945,6 +5723,12 @@ magazines:
       # Matches: New Scientist - 20261114.pdf
       - pattern: "^New Scientist - (\\d{4})(\\d{2})(\\d{2})\\.[Pp]df$"
         date_groups: [year, month, day]
+      # Matches: New Scientist International Edition - No. 3624, 5 December 2026_freemagazinespdf.com.pdf
+      - pattern: "^New Scientist International Edition - No\\. \\d+, (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: New Scientist US - No. 3623, November 28December 04, 2026_freemagazinespdf.com.pdf
+      - pattern: "^New Scientist US - No\\. \\d+, ([A-Za-z]+) (\\d{1,2})[A-Za-z]+ \\d{1,2}, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, day, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "New Straits Times"
@@ -4959,7 +5743,10 @@ magazines:
 
   - name: "New York Magazine"
     # Matches: New York Magazine_2707.pdf
-    pattern: "^New York Magazine_\\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^New York Magazine_\\d{4}\\.[Pp]df$"
+      # Matches: New York Magazine - November 30 December 13, 2026_freemagazinespdf.com.pdf
+      - pattern: "^New York Magazine - .*\\.pdf$"
     delete: true
 
   - name: "New York Times"
@@ -4999,11 +5786,18 @@ magazines:
       # Matches: JOURNAL The New York Times International 26 October 2026.pdf
       - pattern: "^JOURNAL The New York Times(?: International)? (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL The New York Times 🇬🇧 18 11 2026.pdf
+      - pattern: "^JOURNAL The[- ]New[- ]York[- ]Times(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "New York Post"
     # Matches: New York Post - June 29, 2026.pdf
-    pattern: "^New York Post - ([A-Za-z]+) (\\d{1,2}), (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, day, year]
+    patterns:
+      - pattern: "^New York Post - ([A-Za-z]+) (\\d{1,2}), (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, day, year]
+      # Matches: JOURNAL New York Post 🇬🇧 19 Nov 26 – November 19, 2026_downmagaz.net.pdf
+      - pattern: "^JOURNAL New York Post.* – ([A-Za-z]+) (\\d{1,2}), (\\d{4})(?:_downmagaz\\.net)?\\.pdf$"
+        date_groups: [month_name, day, year]
 
   - name: "Newsweek"
     # Matches both:
@@ -5051,6 +5845,15 @@ magazines:
         date_groups: [month_name]
       - pattern: "^Newsweek USA - ([A-Za-z]+) \\d+-\\d+, \\d{4}_\\d+_\\d+\\.[Pp]df$"
         date_groups: [month_name]
+      # Matches: Newsweek USA - December 4-11, 2026_freemagazinespdf.com.pdf
+      - pattern: "^Newsweek USA - ([A-Za-z]+) (\\d{1,2})-\\d{1,2}, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, day, year]
+
+  - name: "Nice-Matin"
+    # Matches: JOURNAL Nice Matin – 18-11-2026.pdf
+    #          JOURNAL Nice-Matin 2 dec 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Nice[- ]Matin.*\\.pdf$"
+    delete: true
 
   - name: "Nord Eclair"
     pattern: "^Nord Eclair .+ - \\d{2}-\\d{2}-\\d{4}\\.pdf$"
@@ -5063,14 +5866,34 @@ magazines:
 
   - name: "NYT International"
     # Matches: NYT International 01082026.pdf
-    pattern: "^NYT International (\\d{2})(\\d{2})(\\d{4})\\.[Pp]df$"
-    date_groups: [day, month, year]
+    patterns:
+      - pattern: "^NYT International (\\d{2})(\\d{2})(\\d{4})\\.[Pp]df$"
+        date_groups: [day, month, year]
+      # Matches: JOURNAL New York Times International 🇬🇧 04 Décember 2026.pdf
+      - pattern: "^JOURNAL New York Times International(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: JOURNAL New York Times International 🇬🇧 23112026.pdf
+      - pattern: "^JOURNAL New York Times International(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{2})(\\d{2})(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
+      # Matches: JOURNAL New York Times International 🇬🇧 19 11 26.pdf
+      - pattern: "^JOURNAL New York Times International(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-](\\d{2})\\.pdf$"
+        date_groups: [day, month, year_short]
+
+  - name: "Octane France"
+    # Matches: Octane France - Automne 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Octane France.*\\.pdf$"
+    delete: true
 
   - name: "Octane UK"
     # Matches: Octane UK 2026-03 v.pdf → Octane UK 2026-03.pdf
     pattern: "^Octane UK (\\d{4})-(\\d{2}) v\\.[Pp]df$"
     date_groups: [year, month]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Old House Journal"
+    # Matches: Old House Journal - Winter 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Old House Journal.*\\.pdf$"
+    delete: true
 
   - name: "Oman Daily Observer"
     # Matches: OMAN - Oman Daily Observer 08 Mar 2026.pdf
@@ -5111,6 +5934,13 @@ magazines:
       - pattern: "^Ouest_France_.+_\\d{2}_\\d{2}_\\d{4}_TP\\.pdf$"
       - pattern: "^[Oo]uest [Ff]rance .+\\.pdf$"
       - pattern: "^JOURNAL Ouest-France 🇫🇷 .+\\.[Pp]df$"
+      # Matches: JOURNAL Ouest France Dimanche 🇫🇷 22 Novembre 2026.pdf
+      - pattern: "^JOURNAL Ouest[- ]France.*\\.pdf$"
+    delete: true
+
+  - name: "Outside USA"
+    # Matches: Outside USA - Winter 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Outside USA.*\\.pdf$"
     delete: true
 
   - name: "Owner Driver"
@@ -5123,7 +5953,10 @@ magazines:
     delete: true
 
   - name: "Paris Match"
-    pattern: "^MAGAZINE Paris Match 🇫🇷 \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+    patterns:
+      - pattern: "^MAGAZINE Paris Match 🇫🇷 \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4}\\.[Pp]df$"
+      # Matches: MAGAZINE Paris Match - 26 Novembre 2026.pdf
+      - pattern: "^(?:MAGAZINE )?Paris Match - .*\\.pdf$"
     delete: true
 
   - name: "Paris Courses"
@@ -5158,6 +5991,13 @@ magazines:
       - # Matches: PC Gamer UK 11.2026_freemagazines.top.pdf
         pattern: "^PC Gamer UK (\\d{2})\\.(\\d{4})_freemagazines\\.top\\.[Pp]df$"
         date_groups: [month, year]
+      # Matches: PC Gamer UK - Issue 430, January 2027_freemagazinespdf.com.pdf
+      - pattern: "^PC Gamer UK - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
+      # Matches: PC Gamer UK Christmas 2026_downmagaz.net.pdf
+      - pattern: "^PC Gamer UK Christmas (\\d{4})(?:_downmagaz\\.net)?\\.pdf$"
+        date_groups: [year]
+        template: "{name} Christmas {year}.pdf"
     template: "{name} {year}-{month}.pdf"
 
   - name: "PC Gamer US"
@@ -5173,6 +6013,9 @@ magazines:
       - pattern: "^PC Gamer USA [–-] ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
       - pattern: "^PC Gamer USA [–-] Issue \\d+, ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: PC Gamer USA - Issue 417, January 2027_freemagazinespdf.com.pdf
+      - pattern: "^PC Gamer USA - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
@@ -5219,11 +6062,24 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^PCWorld (\\d{2})\\.(\\d{4})_\\.[Pp]df$"
         date_groups: [month, year]
+      # Matches: PCWorld - 12.2026.pdf
+      - pattern: "^PCWorld - (\\d{2})\\.(\\d{4})\\.pdf$"
+        date_groups: [month, year]
     template: "{name} {year}-{month}.pdf"
 
   - name: "PCWorld (underscore catch-all)"
     # Matches: PCWorld_-_* variants that don't have parseable dates
     pattern: "^PCWorld_\\-_.+\\.[Pp]df$"
+    delete: true
+
+  - name: "Philosophie Magazine"
+    # Matches: MAGAZINE Philosophie magazine -204 novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Philosophie magazine.*\\.pdf$"
+    delete: true
+
+  - name: "Philosophy Now"
+    # Matches: Philosophy Now - Issue 177, December 2026 January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Philosophy Now.*\\.pdf$"
     delete: true
 
   - name: "Photo Insights"
@@ -5233,6 +6089,11 @@ magazines:
 
   - name: "Photo Review"
     pattern: "^Photo_Review_-_.*\\.pdf$"
+    delete: true
+
+  - name: "Pianist"
+    # Matches: Pianist - Issue 153, December 2026 January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Pianist - .*\\.pdf$"
     delete: true
 
   - name: "Picsou Magazine"
@@ -5290,6 +6151,9 @@ magazines:
       - pattern: "^Plan[eè]te Robots +([A-Za-zÀ-ÿ]+[-\\s][A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_range, year]
         template: "{name} {year}{month} - {month_range} {year}.pdf"
+      # Matches: MAGAZINE Planète Robots N°100 🇫🇷 Novembre - Décembre 2026.pdf
+      - pattern: "^MAGAZINE Plan[èe]te Robots N°\\d+(?: 🇫🇷)? ([A-Za-zÀ-ÿ]+) - [A-Za-zÀ-ÿ]+ (\\d{4})\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "Planète Aéro"
     template: "{name} {year}-{month}.pdf"
@@ -5301,6 +6165,11 @@ magazines:
         pattern: "^Plan[\xe8\xe9]te_A[\xe9\xe8]ro_(\\d{4})_(\\d{2})_\\d{2}_\\d{2}_ \\.[Pp]df$"
         date_groups: [year, month]
 
+  - name: "Pleine Vie"
+    # Matches: MAGAZINE Pleine Vie 🇫🇷 Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Pleine Vie.*\\.pdf$"
+    delete: true
+
   - name: "Point de Vue"
     # Matches: Point de Vue N4047 • 11 au 17 Mars 2026.pdf
     #          Point de Vue - 8 Juillet 2026.pdf (no issue number, single day)
@@ -5309,10 +6178,25 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^Point de Vue - (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: MAGAZINE Point de Vue 🇫🇷 18 Novembre 2026.pdf
+      - pattern: "^MAGAZINE Point de Vue(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (?:[A-Za-zÀ-ÿ]+ )?(\\d{1,2})(?:er)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) ?(\\d{4})(?: n°\\d+)?\\.{1,2}pdf$"
+        date_groups: [day, month_name, year]
+
+  - name: "Politis"
+    # Matches: MAGAZINE Politis 🇫🇷 03 Décembre 2026.pdf
+    #          MAGAZINE Politis 🇫🇷 26 Novembre 2026.pdf
+    #          MAGAZINE Politis. Du 13 Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Politis\\b.*\\.pdf$"
+    delete: true
 
   - name: "Pontivy Journal"
     # Matches: Pontivy Journal - 12-03-2026 - TP.pdf, Pontivy Journal - 12-03-2026.pdf, etc.
     pattern: "^Pontivy Journal.*\\.pdf$"
+    delete: true
+
+  - name: "Popular Mechanics USA"
+    # Matches: Popular Mechanics USA - January-February 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Popular Mechanics.*\\.pdf$"
     delete: true
 
   - name: "Pour la Science"
@@ -5327,8 +6211,17 @@ magazines:
 
   - name: "Pratique des Arts"
     # Matches: Pratique_des_Arts_2026_08_09.pdf
-    pattern: "^Pratique_des_Arts_(\\d{4})_(\\d{2})_\\d{2}\\.[Pp]df$"
-    date_groups: [year, month]
+    patterns:
+      - pattern: "^Pratique_des_Arts_(\\d{4})_(\\d{2})_\\d{2}\\.[Pp]df$"
+        date_groups: [year, month]
+      # Matches: MAGAZINE Pratique des Arts 🇫🇷 Décembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Pratique des Arts(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+
+  - name: "Première"
+    # Matches: MAGAZINE Première 🇫🇷 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Premi[èe]re(?: 🇫🇷| -) .*\\.pdf$"
+    delete: true
 
   - name: "Programmez!"
     # Matches: Programmez! N23 • Janvier-Fevrier 2026.Pdf
@@ -5345,6 +6238,11 @@ magazines:
     pattern: "^[Pp]rogrammez! Hors-Serie N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
     date_groups: [season, year]
     template: "{name} {year}-{month}.pdf"
+
+  - name: "Proposition Marketing"
+    # Matches: Proposition Marketing - Octobre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Proposition Marketing.*\\.pdf$"
+    delete: true
 
   - name: "Psycho Pour Elles"
     patterns:
@@ -5366,6 +6264,11 @@ magazines:
   - name: "Psychologies Hors-Serie"
     # Matches: Psychologies Hors-Serie N94 • Avril-Mai 2026.pdf
     pattern: "^Psychologies Hors\\-Serie .+\\.[Pp]df$"
+    delete: true
+
+  - name: "Psychology Now"
+    # Matches: Psychology Now - Volume 11, Revised Edition 2026_freemagazinespdf.com.pdf
+    pattern: "^Psychology Now - Volume \\d+, .*\\.pdf$"
     delete: true
 
   - name: "Psychology Now - Volume 7 2nd Revised Edition"
@@ -5426,6 +6329,9 @@ magazines:
       - pattern: "^Que_Choisir_Pratique_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE Que Choisir Pratique Décembre 2026.pdf
+      - pattern: "^MAGAZINE Que Choisir Pratique(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Que Choisir Sante"
@@ -5460,6 +6366,11 @@ magazines:
     pattern: "^Reader's Digest India.*\\.pdf$"
     delete: true
 
+  - name: "Rebondir"
+    # Matches: Rebondir - Novembre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Rebondir - .*\\.pdf$"
+    delete: true
+
   - name: "Reforme"
     # Matches: Reforme N4132 • Jeudi 9 Avril 2026.pdf
     pattern: "^Reforme N\\d+ .+\\.[Pp]df$"
@@ -5483,6 +6394,19 @@ magazines:
     # Matches: Road & Track – Volume 34, 2026.pdf
     pattern: "^Road & Track [–-] .+\\.[Pp]df$"
     delete: true
+
+  - name: "Rock & Folk"
+    # Matches: MAGAZINE Rock & Folk - Décembre 2026.pdf
+    #          Rock & Folk - Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE )?Rock & Folk(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Rolling Stone France"
+    # Matches: MAGAZINE Rolling Stone France - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE )?Rolling Stone France(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+    date_groups: [month_name, year]
+    template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Runner's World France"
     # Matches: Runner s World N105 •  Mars-Avril 2026.pdf (apostrophe stripped, old numbering)
@@ -5550,6 +6474,9 @@ magazines:
       - pattern: "^Santé_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE Santé Magazine 🇫🇷 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Sant[ée] Magazine(?: 🇫🇷)? ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "Santé Magazine Hors-Série"
     # Matches: sante magazine Hors-Serie N42 • Mars-Avril 2026.pdf
@@ -5559,6 +6486,10 @@ magazines:
         date_groups: [month_range, year]
       - pattern: "^Santé_HS_(\\d{4})_(\\d{2})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month, day]
+      # Matches: MAGAZINE Santé Magazine H.Série 🇫🇷 D cembre 2026 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Sant[ée] Magazine H\\. ?S[ée]rie(?: 🇫🇷)? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?\\.pdf$"
+        date_groups: [month_name, year]
+        template: "{name} - {year}{month}.pdf"
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
   - name: "Saudi Gazette"
@@ -5568,8 +6499,19 @@ magazines:
 
   - name: "Saveurs"
     # Matches: Saveurs_2026_09.pdf
-    pattern: "^Saveurs_(\\d{4})_(\\d{2})\\.[Pp]df$"
-    date_groups: [year, month]
+    patterns:
+      - pattern: "^Saveurs_(\\d{4})_(\\d{2})\\.[Pp]df$"
+        date_groups: [year, month]
+      # Matches: MAGAZINE Saveurs Décembre 2026 n°329.pdf
+      - pattern: "^MAGAZINE Saveurs ([A-Za-zÀ-ÿ]+) (\\d{4})(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
+      # Matches: Saveurs France - Décembre 2026.pdf
+      - pattern: "^Saveurs France - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.pdf$"
+        date_groups: [month_name, year]
+      # Matches: MAGAZINE Saveurs spécial fêtes 2026-11-21.pdf
+      - pattern: "^MAGAZINE Saveurs sp[ée]cial f[êe]tes (\\d{4})-(\\d{2})-(\\d{2})\\.pdf$"
+        date_groups: [year, month, day]
+        template: "{name} Spécial Fêtes {year}.pdf"
 
   - name: "Science"
     # Matches both:
@@ -5591,6 +6533,9 @@ magazines:
         date_groups: [month_name, day]
       - pattern: "^Science - Issue \\d+ Volume \\d+, (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_\\d+_\\d+)?\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: Science - 20261112.pdf
+      - pattern: "^Science - (\\d{4})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [year, month, day]
 
   - name: "Science & Vie"
     # Matches: Science & Vie N1302 • Mars 2026.Pdf
@@ -5603,6 +6548,9 @@ magazines:
       - pattern: "^Science_Vie_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE Science & Vie 🇫🇷 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Science & Vie(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Science & Vie Decouvertes"
@@ -5666,6 +6614,9 @@ magazines:
       - pattern: "^Sciences_et_Avenir_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: MAGAZINE Sciences et Avenir 🇫🇷 Décembre 2026.pdf
+      - pattern: "^MAGAZINE Sciences et Avenir(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Sciences et Avenir Hors-Serie"
@@ -5678,12 +6629,23 @@ magazines:
         date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
+  - name: "Sciences Humaines"
+    # Matches: Sciences Humaines - Décembre 2026 - Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Sciences Humaines.*\\.pdf$"
+    delete: true
+
   - name: "Scientific American"
     # Matches: Scientific American_April 2026.pdf
     #          Scientific American_March April 2026.pdf
     patterns:
       - pattern: "^Scientific American_([A-Za-z]+)(?: [A-Za-z]+)? (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+    template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Secrets d'Histoire"
+    # Matches: Secrets d'Histoire N°52 - Décembre 2026 - Février 2027.pdf
+    pattern: "^Secrets d'Histoire N°\\d+(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+    date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Ships Monthly"
@@ -5727,9 +6689,20 @@ magazines:
     date_groups: [year, month]
     template: "{name} {year}-{month}.pdf"
 
+  - name: "So Foot"
+    # Matches: MAGAZINE So Foot - Novembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?So Foot.*\\.pdf$"
+    delete: true
+
   - name: "So Tsugi"
     # Matches: so tsugi N186 • Mars-Avril 2026.Pdf
     pattern: "^[Ss]o [Tt]sugi N\\d+ [•·] .+\\.[Pp]df$"
+    delete: true
+
+  - name: "Society"
+    # Matches: MAGAZINE Society Best Of 🇫🇷 Novembre 2026.pdf
+    #          MAGAZINE Society 🇫🇷 03 Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Society(?: Best Of)?(?: 🇫🇷| -) .*\\.pdf$"
     delete: true
 
   - name: "Solar Today"
@@ -5783,6 +6756,11 @@ magazines:
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
+  - name: "Sport España"
+    # Matches: JOURNAL Sport España – 02.12.2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Sport Espa[ñn]a.*\\.pdf$"
+    delete: true
+
   - name: "Spotlight"
     # Matches: Spotlight – No. 4 2026.pdf
     pattern: "^Spotlight [–-] No\\. \\d+ \\d{4}\\.pdf$"
@@ -5819,12 +6797,24 @@ magazines:
     delete: true
 
   - name: "Sud Ouest Landes"
-    pattern: "^Sud Ouest Landes\\.pdf$"
+    patterns:
+      - pattern: "^Sud Ouest Landes\\.pdf$"
+      # Matches: JOURNAL Sud-Ouest Landes 14-11-26.pdf
+      - pattern: "^JOURNAL Sud-Ouest Landes.*\\.pdf$"
     delete: true
 
   - name: "Sud Ouest Pays basque"
-    pattern: "^Sud Ouest Pays basque.*\\.pdf$"
+    patterns:
+      - pattern: "^Sud Ouest Pays basque.*\\.pdf$"
+      # Matches: JOURNAL Sud-Ouest Pays Basque 18-11-26.pdf
+      - pattern: "^JOURNAL Sud-Ouest Pays Basque.*\\.pdf$"
     delete: true
+
+  - name: "Sudoku Puzzles"
+    # Matches: Sudoku Puzzles - Vol152-2026.pdf
+    pattern: "^Sudoku Puzzles - Vol ?\\d+-(\\d{4})\\.pdf$"
+    date_groups: [year]
+    template: "{original}"
 
   - name: "Super Picsou Geant"
     # Matches:
@@ -5845,6 +6835,11 @@ magazines:
     pattern: "^Süddeutsche Zeitung [–-] (\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
     date_groups: [day, month_name, year]
 
+  - name: "T3 Lifestyle et Tendance"
+    # Matches: MAGAZINE T3 Lifestyle et Tendance - Nouveautés Apple 🇫🇷 Dec 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?T3 Lifestyle.*\\.pdf$"
+    delete: true
+
   - name: "T3 UK"
     # Matches: T3 UK_-_March_2026.pdf
     pattern: "^T3 UK_.+\\.pdf$"
@@ -5858,11 +6853,24 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Tabletop Gaming [–-] ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: Tabletop Gaming - Issue 121, December 2026_freemagazinespdf.com.pdf
+      - pattern: "^Tabletop Gaming - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Tahiti à table"
     # Matches: Tahiti a table N42 2026.pdf, Tahiti à table N42 2026.pdf
     pattern: "^Tahiti [aà] table.*\\.[Pp]df$"
+    delete: true
+
+  - name: "Taste of Home"
+    # Matches: Taste of Home - Xmas Cookies 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Taste of Home.*\\.pdf$"
+    delete: true
+
+  - name: "Tatler Hong Kong"
+    # Matches: Tatler Hong Kong - December 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Tatler Hong Kong.*\\.pdf$"
     delete: true
 
   - name: "Tech AI"
@@ -5937,7 +6945,10 @@ magazines:
 
   - name: "Télérama"
     # Delete every Télérama variant, including standard, TP, and Sortir issues.
-    pattern: "^T[ée]l[ée]rama.*\\.[Pp]df$"
+    patterns:
+      - pattern: "^T[ée]l[ée]rama.*\\.[Pp]df$"
+      # Matches: MAGAZINE Télérama - 4012 - 2 Décembre 2026.pdf
+      - pattern: "^MAGAZINE T[ée]l[ée]rama.*\\.pdf$"
     delete: true
 
   - name: "Testachat Magazine"
@@ -5971,6 +6982,13 @@ magazines:
     pattern: "^The Australian - (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
     date_groups: [day, month_name, year]
 
+  - name: "The CSM"
+    # Matches: The CSM - 20261130.pdf
+    #          The CSM - 20261207.pdf
+    #          The CSM 20261123.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?The CSM\\b.*\\.pdf$"
+    delete: true
+
   - name: "The Daily Telegraph"
     # Matches: The Daily Telegraph - 6 March 2026.pdf → The Daily Telegraph - 6 March 2026.pdf
     #          The Daily Telegraph_2805.pdf (DDMM format)
@@ -5980,6 +6998,12 @@ magazines:
         template: "{name} - {day_short} {month_name} {year}.pdf"
       - pattern: "^The Daily Telegraph_(\\d{2})(\\d{2})\\.[Pp]df$"
         date_groups: [day, month]
+      # Matches: JOURNAL The Daily Telegraph 🇬🇧 19 Nov – 19 November 2026_downmagaz.net.pdf
+      - pattern: "^JOURNAL The Daily Telegraph.* – (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_downmagaz\\.net)?\\.pdf$"
+        date_groups: [day, month_name, year]
+      # Matches: The Daily Telegraph - 20261120.pdf
+      - pattern: "^The Daily Telegraph - (\\d{4})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [year, month, day]
 
   - name: "The Economist"
     # Matches both:
@@ -6023,6 +7047,9 @@ magazines:
       # Matches: The Economist USA - 19 September 2026_freemagazines.top.pdf
       - pattern: "^The Economist USA - (\\d{1,2}) ([A-Za-z]+) (\\d{4})_.*\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: The Economist - December 5th11th, 2026_freemagazinespdf.com.pdf
+      - pattern: "^The Economist - ([A-Za-z]+) (\\d{1,2})(?:st|nd|rd|th).*?, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, day, year]
     template: "{name} - {year}{month}{day}.pdf"
 
   - name: "The Economist (Web Edition)"
@@ -6079,6 +7106,9 @@ magazines:
       - # Matches: The Economist UK 08.29.2026_freemagazines.top.pdf
         pattern: "^The Economist UK (\\d{2})\\.(\\d{2})\\.(\\d{4})_freemagazines\\.top\\.[Pp]df$"
         date_groups: [month, day, year]
+      # Matches: The Economist UK Edition - November 28thDecember 4th, 2026_freemagazinespdf.com.pdf
+      - pattern: "^The Economist UK Edition - ([A-Za-z]+) (\\d{1,2})(?:st|nd|rd|th).*?, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, day, year]
 
   - name: "The Economist USA"
     # Matches:
@@ -6099,6 +7129,11 @@ magazines:
     date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
 
+  - name: "The English Home UK"
+    # Matches: The English Home UK - Issue 265, January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?The English Home.*\\.pdf$"
+    delete: true
+
   - name: "The Global New Light of Myanmar"
     pattern: "^The Global New Light of Myanmar.*\\.[Pp]df$"
     delete: true
@@ -6114,6 +7149,9 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^The European Business Review \\- ([A-Za-zÀ-ÿ]+) ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, month_name, year]
+      # Matches: The European Business Review - November-December 2026_freemagazinespdf.com.pdf
+      - pattern: "^The European Business Review - ([A-Za-z]+)-[A-Za-z]+ (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}-{month}.pdf"
 
   - name: "The Globe and Mail"
@@ -6139,6 +7177,9 @@ magazines:
         date_groups: [day, month_name, year]
       - # Matches: The Guardian - Journal  12-09-2026_260912_103204.pdf
         pattern: "^The Guardian - Journal  (\\d{2})-(\\d{2})-(\\d{4})_\\d+_\\d+\\.[Pp]df$"
+        date_groups: [day, month, year]
+      # Matches: JOURNAL The Guardian 18.11. 2026.pdf
+      - pattern: "^JOURNAL The Guardian(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
         date_groups: [day, month, year]
 
   - name: "The Guardian Weekly"
@@ -6220,6 +7261,9 @@ magazines:
         date_groups: [day, month]
       # Matches: The New Yorker - November 09, 2026_freemagazinespdf.com.pdf
       - pattern: "^The New Yorker - ([A-Za-z]+) (\\d{1,2}), (\\d{4})_.*\\.[Pp]df$"
+        date_groups: [month_name, day, year]
+      # Matches: The New Yorker - November 30 December 7, 2026_freemagazinespdf.com.pdf
+      - pattern: "^The New Yorker - ([A-Za-z]+) (\\d{1,2})(?: [A-Za-z]+)? \\d{1,2}, (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
         date_groups: [month_name, day, year]
 
   - name: "The Scientist"
@@ -6376,6 +7420,12 @@ magazines:
       # Matches: The Wall Street Journal Weekend - September 26, 20_260926_101011.pdf
       - pattern: "^The Wall Street Journal Weekend - ([A-Za-z]+) (\\d{1,2}), \\d{2}_(\\d{2})\\d{4}_\\d+\\.[Pp]df$"
         date_groups: [month_name, day, year_short]
+      # Matches: JOURNAL The Wall Street Journal 🇬🇧 19 Nov 26.pdf
+      - pattern: "^JOURNAL The Wall Street Journal(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})(?:er)? ([A-Za-zÀ-ÿ]+) (\\d{2})\\.pdf$"
+        date_groups: [day, month_name, year_short]
+      # Matches: JOURNAL The Wall Street Journal 🇬🇧 20 11 2026.pdf
+      - pattern: "^JOURNAL The Wall Street Journal(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? (\\d{1,2})[ .-](\\d{1,2})[ .-] ?(\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
 
   - name: "The Wall Street Journal Magazine"
     # Matches: The Wall Street Journal Magazine - June 2026.pdf
@@ -6394,6 +7444,14 @@ magazines:
         date_groups: [year, month, day]
       - pattern: "^JOURNAL The Washington Post-(\\d{1,2}) ([A-Za-zÀ-ÿ]+) (\\d{4}) .*$"
         date_groups: [day, month_name, year]
+      # Matches: JOURNAL The Washington Post 🇬🇧 15 11 2026 – November 15, 2026_downmagaz.net.pdf
+      - pattern: "^JOURNAL The Washington Post.* – ([A-Za-z]+) (\\d{1,2}), (\\d{4})(?:_downmagaz\\.net)?\\.pdf$"
+        date_groups: [month_name, day, year]
+
+  - name: "The Week Junior Science+Nature UK"
+    # Matches: The Week Junior Science -Nature UK - Issue 108, Christmas 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?The Week Junior Science.*\\.pdf$"
+    delete: true
 
   - name: "The Week Junior USA"
     # Matches: The Week Junior USA – Vol 07 Issue 308, March 20, 2026.pdf
@@ -6408,6 +7466,9 @@ magazines:
         date_groups: [day, month]
       - pattern: "^The Week UK (\\d{1,2}) ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: The Week UK - Issue 1621, 5 December 2026_freemagazinespdf.com.pdf
+      - pattern: "^The Week UK - Issue \\d+, (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "The Week US"
     # Matches: The Week US 13 March 2026.pdf
@@ -6417,6 +7478,9 @@ magazines:
         date_groups: [day, month_name, year]
       - pattern: "^The Week US_(\\d{2})(\\d{2})\\.[Pp]df$"
         date_groups: [day, month]
+      # Matches: The Week USA - Vol. 26, Issue 1316, 4 December 2026_freemagazinespdf.com.pdf
+      - pattern: "^The Week USA - Vol\\. \\d+, Issue \\d+, (\\d{1,2}) ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [day, month_name, year]
 
   - name: "Time"
     # Matches: Time_2303.pdf (DDMM format)
@@ -6455,10 +7519,19 @@ magazines:
     pattern: "^Time US.*\\.[Pp]df$"
     delete: true
 
+  - name: "Today's Golfer"
+    # Matches: Today's Golfer - Issue 485, January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Today's Golfer.*\\.pdf$"
+    delete: true
+
   - name: "Top Santé"
     # Matches: Top Santé - Octobre 2026.pdf
-    pattern: "^Top Santé - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Top Santé - ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: MAGAZINE Top Santé 🇫🇷 Janvier 2027.pdf
+      - pattern: "^MAGAZINE Top Sant[ée](?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Total Jeux Video"
@@ -6485,6 +7558,11 @@ magazines:
     pattern: "^Transport Info N\\d+ [•·] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
     date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
+
+  - name: "Travel + Leisure Asia"
+    # Matches: Travel + Leisure Asia - Vietnam 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Travel \\+ Leisure Asia.*\\.pdf$"
+    delete: true
 
   - name: "Travel Africa"
     # Matches: Travel Africa – Issue 111, March-May 2026.pdf
@@ -6566,6 +7644,11 @@ magazines:
     pattern: "^Understanding Physics.*\\.[Pp]df$"
     delete: true
 
+  - name: "Urbanisme"
+    # Matches: Urbanisme - Novembre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Urbanisme - .*\\.pdf$"
+    delete: true
+
   - name: "USA Today"
     # Matches: USA Today - March 5, 2026.pdf → USA Today - 2026-03-05.pdf
     #          USA Today - 15 May 2026.pdf
@@ -6611,6 +7694,11 @@ magazines:
       - pattern: "^Valeurs Actuelles \\- \\d+ ([A-Za-zÀ-ÿ]+) \\d+_\\d+_\\d+\\.[Pp]df$"
         date_groups: [month_name]
 
+  - name: "Vanity Fair France"
+    # Matches: MAGAZINE Vanity Fair France 🇫🇷 Décembre 2026 Janvier 2027.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Vanity Fair France.*\\.pdf$"
+    delete: true
+
   - name: "Velo Magazine"
     # Matches: Velo Magazine N648 • Mars 2026.Pdf
     #          velo mag N42 • Mars-Avril 2026.pdf
@@ -6624,6 +7712,9 @@ magazines:
       - pattern: "^Vélo_(\\d{4})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month]
         template: "{name} - {year}{month}.pdf"
+      # Matches: Vélo Magazine - Décembre 2026.pdf
+      - pattern: "^V[ée]lo Magazine(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Vélos d'Époque"
@@ -6642,6 +7733,11 @@ magazines:
     date_groups: [month_range, year]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
 
+  - name: "Vies de Famille"
+    # Matches: Vies de Famille - Automne 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Vies de Famille.*\\.pdf$"
+    delete: true
+
   - name: "Vivre Bio"
     # Matches: Vivre Bio N101 • Mars-Avril 2026.pdf
     pattern: "^Vivre Bio N\\d+ [•·-] ([A-Za-zÀ-ÿ]+-[A-Za-zÀ-ÿ]+(?:-[A-Za-zÀ-ÿ]+)*) (\\d{4})\\.[Pp]df$"
@@ -6657,6 +7753,10 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Vocable Allemand N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: MAGAZINE Vocable Allemand 4 dec 2026 04 12 2026.pdf
+      - pattern: "^MAGAZINE Vocable Allemand \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4} (\\d{2}) (\\d{2}) (\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
+        template: "{name} - {year}{month}{day}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Vocable Anglais"
@@ -6668,6 +7768,10 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Vocable Anglais N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: MAGAZINE Vocable Anglais 4 dec 2026 04 12 2026.pdf
+      - pattern: "^MAGAZINE Vocable Anglais \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4} (\\d{2}) (\\d{2}) (\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
+        template: "{name} - {year}{month}{day}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Vocable Espagnol"
@@ -6679,6 +7783,10 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^Vocable Espagnol N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: MAGAZINE Vocable Espagnol 4 dec 2026 04 12 2026.pdf
+      - pattern: "^MAGAZINE Vocable Espagnol \\d{1,2} [A-Za-zÀ-ÿ]+ \\d{4} (\\d{2}) (\\d{2}) (\\d{4})\\.pdf$"
+        date_groups: [day, month, year]
+        template: "{name} - {year}{month}{day}.pdf"
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "Vogue Australia"
@@ -6699,8 +7807,12 @@ magazines:
 
   - name: "Voiles et Voiliers"
     # Matches: Voiles et Voiliers N661 • Avril 2026.pdf
-    pattern: "^Voiles et Voiliers N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
-    date_groups: [month_name, year]
+    patterns:
+      - pattern: "^Voiles et Voiliers N\\d+ [•·-] ([A-Za-zÀ-ÿ]+) (\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: Voiles et Voiliers - Décembre 2026.pdf
+      - pattern: "^Voiles et Voiliers(?: ?[-–])?(?: ?(?:🇫🇷|🇬🇧|🇺🇸))?(?: ?[-–])? ((?:[a-z] )?[A-Za-zÀ-ÿ]+) (\\d{4})(?:(?: - |-| )[A-Za-zÀ-ÿ]+ \\d{4})?(?: n°\\d+)?\\.pdf$"
+        date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
   - name: "VTT Magazine"
@@ -6716,6 +7828,11 @@ magazines:
       - pattern: "^VTT_(\\d{4})_(\\d{2})_(\\d{2})\\.[Pp]df$"
         date_groups: [year, month, day]
     template: "{name} {year}{month} - {month_range} {year}.pdf"
+
+  - name: "Wallpaper"
+    # Matches: Wallpaper - January 2027_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Wallpaper - .*\\.pdf$"
+    delete: true
 
   - name: "Warships International Fleet Review"
     # Matches: Warships International Fleet Review - April 2026.pdf
@@ -6749,6 +7866,12 @@ magazines:
         date_groups: [month_name, year]
     template: "{name} {year}{month} - {month_name_orig} {year}.pdf"
 
+  - name: "What If.. Book of Alternative History"
+    # Matches: What If.. Book of Alternative History - 21st Ed. 2026.pdf
+    pattern: "^What If\\.\\.? Book of Alternative History - .*?(\\d{4})\\.pdf$"
+    date_groups: [year]
+    template: "{original}"
+
   - name: "Whisky Advocate"
     # Matches:
     #   "Whisky Advocate Winter 2025.pdf"                     (no separator)
@@ -6774,6 +7897,9 @@ magazines:
         date_groups: [month, year]
       - pattern: "^Wine Spectator (\\d{1,2})([A-Za-zÀ-ÿ]+)(\\d{4})\\.[Pp]df$"
         date_groups: [day, month_name, year]
+      # Matches: Wine Spectator - 20261231.pdf
+      - pattern: "^Wine Spectator - (\\d{4})(\\d{2})(\\d{2})\\.pdf$"
+        date_groups: [year, month, day]
     template: "{name} {year}-{month}.pdf"
 
   - name: "WirtschaftsWoche"
@@ -6835,6 +7961,11 @@ magazines:
         date_groups: [year, month]
     template: "{name} {year}-{month}.pdf"
 
+  - name: "Yam"
+    # Matches: Yam - Novembre-Décembre 2026.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Yam - .*\\.pdf$"
+    delete: true
+
   - name: "Yoga and Total Health"
     # Matches: Yoga and Total Health - April 2026.pdf
     #          Yoga and Total Health – May 2026.pdf
@@ -6843,6 +7974,9 @@ magazines:
       - pattern: "^Yoga and Total Health [-–] ([A-Za-z\u00C0-\u00FF]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
       - pattern: "^Yoga_and_Total_Health_-_([A-Za-z\u00C0-\u00FF]+)_(\\d{4})\\.[Pp]df$"
+        date_groups: [month_name, year]
+      # Matches: Yoga and Total Health - December 2026_freemagazinespdf.com.pdf
+      - pattern: "^Yoga and Total Health - ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
         date_groups: [month_name, year]
 
   - name: "YOGA Magazine"
@@ -6853,8 +7987,16 @@ magazines:
         date_groups: [month_name, year]
       - pattern: "^YOGA Magazine - Issue \\d+, ([A-Za-z]+) (\\d{4})\\.[Pp]df$"
         date_groups: [month_name, year]
+      # Matches: YOGA Magazine - Issue 283, December 2026_freemagazinespdf.com.pdf
+      - pattern: "^YOGA Magazine - Issue \\d+, ([A-Za-z]+) (\\d{4})(?:_freemagazinespdf\\.com)?\\.pdf$"
+        date_groups: [month_name, year]
 
   - name: "États-Unis"
     # Matches: États-Unis – La croissance est restée forte au T3.pdf
     pattern: "^États-Unis [–-] .+\\.[Pp]df$"
+    delete: true
+
+  - name: "Your Home & Style"
+    # Matches: Your Home & Style - Issue 5 2026_freemagazinespdf.com.pdf
+    pattern: "^(?:MAGAZINE |JOURNAL )?Your Home & Style.*\\.pdf$"
     delete: true
